@@ -4,9 +4,10 @@
 **Fase:** F0 — Fundaciones y gobierno
 **Entorno:** Windows, Node 24.22.3, npm 11.19.1, JDK 17 Temurin, Android SDK 35.
 **Teléfono:** Xiaomi 22101316G, Android 14 (SDK 34), conectado por ADB.
+**CI:** run `45924627937` en verde (calidad, Lighthouse, Android y Pages).
+**Pages:** https://khristyanhidalgo-factronics.github.io/factronics-hub/
 
-> Este resumen se actualiza al cerrar F0. La fuente de verdad del avance es
-> `ROADMAP.json`; los porcentajes no se editan a mano.
+> La fuente de verdad del avance es `ROADMAP.json`; los porcentajes no se editan a mano.
 
 ## Resultado local
 
@@ -24,6 +25,18 @@
 - Secretos: 0 hallazgos.
 - Build portal y PWA: OK.
 - E2E: **24/24** pruebas Playwright.
+
+## CI remoto y Pages
+
+- Run: https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/runs/45924627937
+- Calidad web, schemas y E2E: 2m12s, en verde.
+- Android debug y JUnit: 2m54s, en verde; APK como artefacto.
+- GitHub Pages: 39s, desplegado.
+- Portal en vivo: HTTP 200, JS ejecutado, sin errores de consola.
+- PWA en vivo: HTTP 200, service worker activo con scope
+  `/factronics-hub/tecnico/`, sin errores de consola.
+- Manifest y `sw.js`: HTTP 200.
+- Capturas en vivo: `live-portal.png`, `live-pwa.png`; log: `live-check.log`.
 
 ## E2E y accesibilidad
 
@@ -81,7 +94,8 @@ habilitando la instalación por USB y reintentando. No se usó ningún bypass.
 - `android-build.log`, `android-tests.log`, `android-connected-tests.log`.
 - `lighthouse.log` y reportes.
 - `rls-check.txt`: verificación estática de RLS.
-- Capturas y UI dump citados arriba.
+- `live-check.log`, `live-portal.png`, `live-pwa.png`: verificación del sitio público.
+- Capturas responsive y UI dump citados arriba.
 
 ## Bloqueos y pendientes
 
@@ -89,4 +103,4 @@ habilitando la instalación por USB y reintentando. No se usó ningún bypass.
 2. Supabase CLI no autenticado → migraciones no aplicadas.
 3. Licencia legal del código pendiente.
 4. Sin logos/fotos oficiales → marca tipográfica provisional.
-5. CI, Pages, tag y release se completan al publicar.
+5. Tag `f0` y release se crean al cerrar la sesión, después de este commit.

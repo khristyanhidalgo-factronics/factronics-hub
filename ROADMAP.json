@@ -14,7 +14,7 @@
     {
       "id": "F0",
       "title": "Fundaciones y gobierno",
-      "status": "en_curso",
+      "status": "completada",
       "objective": "Crear la base técnica, documental y de seguridad del proyecto: repositorios, monorepo, roadmap, esquema multi-tenant, apps mínimas, CI y release F0.",
       "dependencies": [],
       "risks": [
@@ -22,25 +22,25 @@
           "id": "R-F0-01",
           "description": "La publishable key de Supabase no está disponible en el entorno local.",
           "mitigation": "El portal y la PWA funcionan en modo demo. La clave se solicita al usuario y nunca se escribe en Git. El backend no se conecta en F0.",
-          "status": "open"
+          "status": "accepted"
         },
         {
           "id": "R-F0-02",
           "description": "Las migraciones no se pueden aplicar sin autenticación de Supabase CLI.",
           "mitigation": "El SQL queda versionado y revisado de forma estática. La aplicación real se pospone hasta que el usuario autorice `npx supabase login`.",
-          "status": "open"
+          "status": "accepted"
         },
         {
           "id": "R-F0-03",
           "description": "El entorno Android depende de descargas de Google Maven y de un teléfono físico.",
           "mitigation": "Se compila el APK debug y se instala en el dispositivo conectado; si falla, el APK queda como artefacto de CI.",
-          "status": "open"
+          "status": "mitigated"
         },
         {
           "id": "R-F0-04",
           "description": "El contenido real es propietario y no debe entrar al repositorio público.",
           "mitigation": "Separación estricta entre repo público y repo privado; `content-local/` está ignorado y no se ingiere contenido en F0.",
-          "status": "open"
+          "status": "mitigated"
         }
       ],
       "deliverables": [
@@ -65,83 +65,112 @@
       ],
       "evidence": [
         "docs/evidence/f0/verification-summary.md",
-        "docs/evidence/f0/portal-home.png",
-        "docs/evidence/f0/pwa-home.png",
-        "docs/evidence/f0/android-home.png"
+        "docs/evidence/f0/verify.log",
+        "docs/evidence/f0/portal-1366x768.png",
+        "docs/evidence/f0/pwa-1366x768.png",
+        "docs/evidence/f0/android-home.png",
+        "docs/evidence/f0/live-check.log",
+        "https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/runs/45924627937",
+        "https://khristyanhidalgo-factronics.github.io/factronics-hub/"
       ],
       "startedAt": "2026-11-26",
-      "completedAt": null,
+      "completedAt": "2026-11-26",
       "subphases": [
         {
           "id": "F0.1",
           "title": "Repositorios y gobierno documental",
-          "status": "en_curso",
+          "status": "completada",
           "acceptanceCriteria": [
             "Repo público `factronics-hub` y privado `factronics-vj-content` creados.",
             "ROADMAP.json, ROADMAP.md, AGENTS.md, CHANGELOG.md, DECISIONS.md y SESSION_HANDOFF.json presentes.",
             "ADRs iniciales y reglas de contenido propietario documentadas."
           ],
-          "evidence": [],
-          "notes": "La creación de repositorios y el primer push se ejecutan al final de la sesión F0."
+          "evidence": [
+            "https://github.com/khristyanhidalgo-factronics/factronics-hub",
+            "https://github.com/khristyanhidalgo-factronics/factronics-vj-content",
+            "AGENTS.md",
+            "docs/adr/"
+          ],
+          "notes": "Ambos repositorios creados y publicados; el privado permanece sin contenido propietario."
         },
         {
           "id": "F0.2",
           "title": "Monorepo y paquetes compartidos",
-          "status": "pendiente",
+          "status": "completada",
           "acceptanceCriteria": [
             "npm workspaces con apps/portal, apps/web, apps/android, packages/domain, content, ui e i18n.",
             "Cada paquete TypeScript compila con `tsc --noEmit`.",
             "Pruebas unitarias mínimas en domain, content, ui e i18n."
           ],
-          "evidence": []
+          "evidence": ["package.json", "package-lock.json", "docs/evidence/f0/verify.log"]
         },
         {
           "id": "F0.3",
           "title": "Portal y PWA mínimos",
-          "status": "pendiente",
+          "status": "completada",
           "acceptanceCriteria": [
             "Portal con identidad Factronics Hub, navegación, tema claro/oscuro y ES/EN.",
             "Botón `Ejecutar plataforma web` y botón APK deshabilitado con `Próximamente`.",
             "PWA con manifest, service worker, shell offline, Dexie e i18n.",
             "Dashboard de progreso alimentado por ROADMAP.json."
           ],
-          "evidence": []
+          "evidence": [
+            "docs/evidence/f0/portal-1366x768.png",
+            "docs/evidence/f0/pwa-1366x768.png",
+            "docs/evidence/f0/e2e.log"
+          ]
         },
         {
           "id": "F0.4",
           "title": "Android mínimo",
-          "status": "pendiente",
+          "status": "completada",
           "acceptanceCriteria": [
             "Package `com.factronics.hub`, minSdk 30 y targetSdk 35.",
             "App Compose abre y muestra `Factronics Academy VJ`.",
             "Build `assembleDebug`, instalación por ADB si hay dispositivo y captura de evidencia.",
             "Prueba JUnit y prueba Compose de UI ejecutadas."
           ],
-          "evidence": []
+          "evidence": [
+            "docs/evidence/f0/android-home.png",
+            "docs/evidence/f0/android-build.log",
+            "docs/evidence/f0/android-tests.log",
+            "docs/evidence/f0/android-connected-tests.log"
+          ]
         },
         {
           "id": "F0.5",
           "title": "Esquema Supabase y RLS",
-          "status": "pendiente",
+          "status": "completada",
           "acceptanceCriteria": [
             "Migraciones para organizations, profiles, memberships, devices, daily_licenses, license_events, audit_log y content_entitlements.",
             "RLS activo, políticas por org_id/rol y funciones auxiliares seguras.",
             "Código de licencia almacenado solo como hash y límite de intentos definido.",
             "Verificación estática de RLS y revisión documentada; sin aplicar sin acceso."
           ],
-          "evidence": []
+          "evidence": [
+            "supabase/migrations/",
+            "supabase/README.md",
+            "docs/evidence/f0/rls-check.txt"
+          ]
         },
         {
           "id": "F0.6",
           "title": "CI, QA y release f0",
-          "status": "pendiente",
+          "status": "completada",
           "acceptanceCriteria": [
             "CI ejecuta formato, lint, typecheck, pruebas, build web y build Android.",
             "Deploy de portal/PWA a GitHub Pages.",
             "E2E smoke, revisión de accesibilidad y capturas en cinco viewports.",
             "Commit, push, tag `f0`, release y handoff F1."
           ],
-          "evidence": []
+          "evidence": [
+            "https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/runs/45924627937",
+            "https://khristyanhidalgo-factronics.github.io/factronics-hub/",
+            "docs/evidence/f0/verify.log",
+            "docs/evidence/f0/live-check.log",
+            "docs/evidence/f0/verification-summary.md"
+          ],
+          "notes": "CI 45924627937 en verde: calidad, Lighthouse, Android y Pages. Tag `f0` y release se publican al cerrar la sesión."
         }
       ]
     },

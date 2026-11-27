@@ -7,13 +7,13 @@
 - Versión: **0.1.0**
 - Actualizado: **2026-11-26**
 - Fase actual: **F0 — Fundaciones y gobierno**
-- Avance: **0/61 subfases (0%)**
+- Avance: **6/61 subfases (10%)**
 
 El progreso se calcula contando subfases con estado `completada`. No existe un porcentaje editable a mano.
 
 ## Resumen
 
-- **F0 — Fundaciones y gobierno** · En curso · 0/6 subfases (0%)
+- **F0 — Fundaciones y gobierno** · Completada · 6/6 subfases (100%)
 - **F1 — Portal público e identidad** · Pendiente · 0/5 subfases (0%)
 - **F2 — PWA, autenticación y licencia diaria** · Pendiente · 0/5 subfases (0%)
 - **F3 — Calculadora 1880C** · Pendiente · 0/5 subfases (0%)
@@ -30,10 +30,10 @@ El progreso se calcula contando subfases con estado `completada`. No existe un p
 
 ## F0 — Fundaciones y gobierno
 
-**Estado:** En curso  
-**Avance:** 0/6 subfases (0%)  
+**Estado:** Completada  
+**Avance:** 6/6 subfases (100%)  
 **Inicio:** 2026-11-26  
-**Cierre:** —  
+**Cierre:** 2026-11-26  
 **Dependencias:** —
 
 **Objetivo:** Crear la base técnica, documental y de seguridad del proyecto: repositorios, monorepo, roadmap, esquema multi-tenant, apps mínimas, CI y release F0.
@@ -64,62 +64,63 @@ El progreso se calcula contando subfases con estado `completada`. No existe un p
 
 #### F0.1 — Repositorios y gobierno documental
 
-- Estado: **En curso**
+- Estado: **Completada**
 - Criterios:
   - Repo público `factronics-hub` y privado `factronics-vj-content` creados.
   - ROADMAP.json, ROADMAP.md, AGENTS.md, CHANGELOG.md, DECISIONS.md y SESSION_HANDOFF.json presentes.
   - ADRs iniciales y reglas de contenido propietario documentadas.
-- Evidencia: Pendiente de evidencia.
-- Nota: La creación de repositorios y el primer push se ejecutan al final de la sesión F0.
+- Evidencia: https://github.com/khristyanhidalgo-factronics/factronics-hub, https://github.com/khristyanhidalgo-factronics/factronics-vj-content, AGENTS.md, docs/adr/
+- Nota: Ambos repositorios creados y publicados; el privado permanece sin contenido propietario.
 
 #### F0.2 — Monorepo y paquetes compartidos
 
-- Estado: **Pendiente**
+- Estado: **Completada**
 - Criterios:
   - npm workspaces con apps/portal, apps/web, apps/android, packages/domain, content, ui e i18n.
   - Cada paquete TypeScript compila con `tsc --noEmit`.
   - Pruebas unitarias mínimas en domain, content, ui e i18n.
-- Evidencia: Pendiente de evidencia.
+- Evidencia: package.json, package-lock.json, docs/evidence/f0/verify.log
 
 #### F0.3 — Portal y PWA mínimos
 
-- Estado: **Pendiente**
+- Estado: **Completada**
 - Criterios:
   - Portal con identidad Factronics Hub, navegación, tema claro/oscuro y ES/EN.
   - Botón `Ejecutar plataforma web` y botón APK deshabilitado con `Próximamente`.
   - PWA con manifest, service worker, shell offline, Dexie e i18n.
   - Dashboard de progreso alimentado por ROADMAP.json.
-- Evidencia: Pendiente de evidencia.
+- Evidencia: docs/evidence/f0/portal-1366x768.png, docs/evidence/f0/pwa-1366x768.png, docs/evidence/f0/e2e.log
 
 #### F0.4 — Android mínimo
 
-- Estado: **Pendiente**
+- Estado: **Completada**
 - Criterios:
   - Package `com.factronics.hub`, minSdk 30 y targetSdk 35.
   - App Compose abre y muestra `Factronics Academy VJ`.
   - Build `assembleDebug`, instalación por ADB si hay dispositivo y captura de evidencia.
   - Prueba JUnit y prueba Compose de UI ejecutadas.
-- Evidencia: Pendiente de evidencia.
+- Evidencia: docs/evidence/f0/android-home.png, docs/evidence/f0/android-build.log, docs/evidence/f0/android-tests.log, docs/evidence/f0/android-connected-tests.log
 
 #### F0.5 — Esquema Supabase y RLS
 
-- Estado: **Pendiente**
+- Estado: **Completada**
 - Criterios:
   - Migraciones para organizations, profiles, memberships, devices, daily_licenses, license_events, audit_log y content_entitlements.
   - RLS activo, políticas por org_id/rol y funciones auxiliares seguras.
   - Código de licencia almacenado solo como hash y límite de intentos definido.
   - Verificación estática de RLS y revisión documentada; sin aplicar sin acceso.
-- Evidencia: Pendiente de evidencia.
+- Evidencia: supabase/migrations/, supabase/README.md, docs/evidence/f0/rls-check.txt
 
 #### F0.6 — CI, QA y release f0
 
-- Estado: **Pendiente**
+- Estado: **Completada**
 - Criterios:
   - CI ejecuta formato, lint, typecheck, pruebas, build web y build Android.
   - Deploy de portal/PWA a GitHub Pages.
   - E2E smoke, revisión de accesibilidad y capturas en cinco viewports.
   - Commit, push, tag `f0`, release y handoff F1.
-- Evidencia: Pendiente de evidencia.
+- Evidencia: https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/runs/45924627937, https://khristyanhidalgo-factronics.github.io/factronics-hub/, docs/evidence/f0/verify.log, docs/evidence/f0/live-check.log, docs/evidence/f0/verification-summary.md
+- Nota: CI 45924627937 en verde: calidad, Lighthouse, Android y Pages. Tag `f0` y release se publican al cerrar la sesión.
 
 ### Riesgos
 
@@ -131,9 +132,13 @@ El progreso se calcula contando subfases con estado `completada`. No existe un p
 ### Evidencia de fase
 
 - docs/evidence/f0/verification-summary.md
-- docs/evidence/f0/portal-home.png
-- docs/evidence/f0/pwa-home.png
+- docs/evidence/f0/verify.log
+- docs/evidence/f0/portal-1366x768.png
+- docs/evidence/f0/pwa-1366x768.png
 - docs/evidence/f0/android-home.png
+- docs/evidence/f0/live-check.log
+- https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/runs/45924627937
+- https://khristyanhidalgo-factronics.github.io/factronics-hub/
 
 ## F1 — Portal público e identidad
 

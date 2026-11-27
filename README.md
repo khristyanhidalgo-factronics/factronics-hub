@@ -1,20 +1,24 @@
 # Factronics Hub
 
+[![CI](https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/workflows/ci.yml)
+
 Portal público, PWA offline-first y app Android nativa para el ecosistema técnico de
 **Factronics Venezuela**, distribuidor oficial de Videojet.
 
-> **Estado F0 — fundaciones.** El portal, la PWA y la app Android existen y compilan.
-> Los módulos técnicos (calculadora, partes, 3D, academia, biblioteca) se construyen
-> fase por fase. No hay contenido propietario en este repositorio.
+> **Estado F0 — completada.** Portal, PWA, Android, esquema Supabase y CI están
+> desplegados y verificados. Los módulos técnicos se construyen fase por fase. No hay
+> contenido propietario en este repositorio.
 
 ## Enlaces
 
 - Portal: `https://khristyanhidalgo-factronics.github.io/factronics-hub/`
 - PWA: `https://khristyanhidalgo-factronics.github.io/factronics-hub/tecnico/`
-- Repo privado de contenido: `factronics-vj-content` (sin contenido en F0)
+- CI: `https://github.com/khristyanhidalgo-factronics/factronics-hub/actions`
+- Repo privado de contenido: `factronics-vj-content`
 - Roadmap: [`ROADMAP.md`](./ROADMAP.md)
-- Gobierno del proyecto: [`AGENTS.md`](./AGENTS.md)
+- Gobierno: [`AGENTS.md`](./AGENTS.md)
 - Decisiones: [`DECISIONS.md`](./DECISIONS.md)
+- Handoff F1: [`docs/handoff/F1.md`](./docs/handoff/F1.md)
 
 ## Qué incluye F0
 

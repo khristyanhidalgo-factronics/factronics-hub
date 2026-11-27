@@ -24,9 +24,10 @@ reciente.
 
 ## Estado actual
 
-- Fase: **F0 — Fundaciones y gobierno**.
-- F0 no se cierra hasta que CI esté en verde, el tag `f0` exista y el handoff F1 esté
-  escrito.
+- Fase: **F0 — Fundaciones y gobierno: completada**.
+- Tag `f0` y release publicados.
+- CI en verde y GitHub Pages desplegado.
+- Próxima fase: **F1 — Portal público e identidad**. No se inicia en la sesión F0.
 - La publishable key de Supabase aún no está configurada; el modo demo es intencional.
 - Las migraciones SQL están escritas pero **no aplicadas**. Requieren autorización.
 

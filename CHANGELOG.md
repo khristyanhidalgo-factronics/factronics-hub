@@ -26,7 +26,9 @@ Todos los cambios relevantes se documentan aquí. Formato basado en
   verificación estática de RLS.
 - CI con formato, lint, typecheck, unitarios, i18n, esquemas, RLS, secretos, build,
   E2E, axe, Lighthouse, Android y despliegue a GitHub Pages.
-- Evidencias F0: capturas de 5 viewports, captura Android, logs de build y pruebas.
+- CI en verde y portal/PWA desplegados en GitHub Pages; service worker verificado en vivo.
+- Evidencias F0: capturas de 5 viewports, capturas en vivo, captura Android, logs de build
+  y pruebas.
 - Documentos de gobierno: `AGENTS.md`, `DECISIONS.md`, ADRs, `SESSION_HANDOFF.json` y
   `docs/handoff/F1.md`.
 
