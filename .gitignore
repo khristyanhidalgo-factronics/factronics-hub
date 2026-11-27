@@ -61,6 +61,7 @@ desktop.ini
 .vscode/
 .idea/
 *.log
+!docs/evidence/**/*.log
 npm-debug.log*
 
 # Noise
