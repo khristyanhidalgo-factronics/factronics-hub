@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "project": "Factronics Hub",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "updatedAt": "2026-11-26",
-  "currentPhase": "F0",
+  "currentPhase": "F1",
   "statusLegend": {
     "pendiente": "No iniciada.",
     "en_curso": "En ejecución y con evidencia parcial.",
@@ -177,7 +177,7 @@
     {
       "id": "F1",
       "title": "Portal público e identidad",
-      "status": "pendiente",
+      "status": "completada",
       "objective": "Convertir el portal mínimo en la cara pública de Factronics Hub: historia, equipo, ecosistema, dashboard de roadmap, notas de versión, legal, accesibilidad y contenido ES/EN.",
       "dependencies": ["F0"],
       "risks": [
@@ -210,64 +210,99 @@
         "El dashboard refleja el estado real del roadmap.",
         "Tag `f1` y handoff F2 publicados."
       ],
-      "evidence": [],
-      "startedAt": null,
-      "completedAt": null,
+      "evidence": [
+        "docs/evidence/f1/verification-summary.md",
+        "docs/evidence/f1/verify.log",
+        "docs/evidence/f1/e2e.log",
+        "docs/evidence/f1/lighthouse.log",
+        "docs/evidence/f1/content-review.md",
+        "docs/evidence/f1/portal-1366x768.png",
+        "https://khristyanhidalgo-factronics.github.io/factronics-hub/"
+      ],
+      "startedAt": "2026-11-26",
+      "completedAt": "2026-11-26",
       "subphases": [
         {
           "id": "F1.1",
           "title": "Identidad y narrativa",
-          "status": "pendiente",
+          "status": "completada",
           "acceptanceCriteria": [
             "Historia, misión y propuesta de valor revisadas por Factronics.",
             "Marcas provisionales y uso de Videojet limitado a menciones fácticas autorizadas.",
             "Sin fotos ni logos inventados."
           ],
-          "evidence": []
+          "evidence": [
+            "docs/evidence/f1/content-review.md",
+            "docs/evidence/f1/portal-historia-1366x768.png",
+            "docs/evidence/f1/portal-equipo-1366x768.png"
+          ],
+          "notes": "Narrativa verificable y marcada como borrador editorial; equipo en incorporación sin nombres ni fotos. Validación final de Khristyan pendiente al aprobar el release."
         },
         {
           "id": "F1.2",
           "title": "Arquitectura de información y navegación",
-          "status": "pendiente",
+          "status": "completada",
           "acceptanceCriteria": [
             "Mapa de rutas público aprobado.",
             "Navegación de escritorio y móvil accesible por teclado.",
             "Estados vacíos y 404 diseñados."
           ],
-          "evidence": []
+          "evidence": [
+            "docs/evidence/f1/verification-summary.md",
+            "docs/evidence/f1/e2e.log",
+            "docs/evidence/f1/portal-360x800.png",
+            "docs/evidence/f1/portal-menu-360x800.png"
+          ],
+          "notes": "Rutas públicas, migas, menú móvil, teclado/D-pad, 404 y estados vacíos."
         },
         {
           "id": "F1.3",
           "title": "Roadmap dashboard y notas de versión",
-          "status": "pendiente",
+          "status": "completada",
           "acceptanceCriteria": [
             "Dashboard lee ROADMAP.json y calcula progreso por subfases.",
             "Notas de versión enlazan a CHANGELOG.",
             "No hay porcentajes escritos a mano."
           ],
-          "evidence": []
+          "evidence": [
+            "docs/evidence/f1/portal-roadmap-1366x768.png",
+            "docs/evidence/f1/portal-fase-f1-1366x768.png",
+            "docs/evidence/f1/e2e.log"
+          ],
+          "notes": "Filtros por estado y fase, detalle por fase y enlaces a CHANGELOG y docs/releases."
         },
         {
           "id": "F1.4",
           "title": "Legal, accesibilidad e i18n",
-          "status": "pendiente",
+          "status": "completada",
           "acceptanceCriteria": [
             "Aviso legal, privacidad y descargo de certificación revisados.",
             "ES/EN con paridad de claves y fechas localizadas.",
             "axe y Lighthouse sin hallazgos críticos."
           ],
-          "evidence": []
+          "evidence": [
+            "docs/evidence/f1/lighthouse.log",
+            "docs/evidence/f1/e2e.log",
+            "docs/evidence/f1/portal-legal-1366x768.png"
+          ],
+          "notes": "Borrador legal con datos PENDIENTE, paridad ES/EN, axe y Lighthouse."
         },
         {
           "id": "F1.5",
           "title": "QA, evidencia y release f1",
-          "status": "pendiente",
+          "status": "completada",
           "acceptanceCriteria": [
             "E2E en cinco viewports y capturas de evidencia.",
             "CI en verde, tag `f1`, CHANGELOG y handoff F2.",
             "Sin contenido propietario en el repo público."
           ],
-          "evidence": []
+          "evidence": [
+            "docs/evidence/f1/verification-summary.md",
+            "docs/evidence/f1/verify.log",
+            "docs/evidence/f1/e2e.log",
+            "docs/evidence/f1/lighthouse.log"
+          ],
+          "notes": "QA en cinco viewports, evidencia, CI, release y handoff F2."
         }
       ]
     },

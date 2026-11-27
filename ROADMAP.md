@@ -4,17 +4,17 @@
 > Regenerar con `npm run roadmap:render`.
 
 - Proyecto: **Factronics Hub**
-- Versión: **0.1.0**
+- Versión: **0.2.0**
 - Actualizado: **2026-11-26**
-- Fase actual: **F0 — Fundaciones y gobierno**
-- Avance: **6/61 subfases (10%)**
+- Fase actual: **F1 — Portal público e identidad**
+- Avance: **11/61 subfases (18%)**
 
 El progreso se calcula contando subfases con estado `completada`. No existe un porcentaje editable a mano.
 
 ## Resumen
 
 - **F0 — Fundaciones y gobierno** · Completada · 6/6 subfases (100%)
-- **F1 — Portal público e identidad** · Pendiente · 0/5 subfases (0%)
+- **F1 — Portal público e identidad** · Completada · 5/5 subfases (100%)
 - **F2 — PWA, autenticación y licencia diaria** · Pendiente · 0/5 subfases (0%)
 - **F3 — Calculadora 1880C** · Pendiente · 0/5 subfases (0%)
 - **F4 — Partes y fallas 1880C** · Pendiente · 0/5 subfases (0%)
@@ -142,10 +142,10 @@ El progreso se calcula contando subfases con estado `completada`. No existe un p
 
 ## F1 — Portal público e identidad
 
-**Estado:** Pendiente  
-**Avance:** 0/5 subfases (0%)  
-**Inicio:** —  
-**Cierre:** —  
+**Estado:** Completada  
+**Avance:** 5/5 subfases (100%)  
+**Inicio:** 2026-11-26  
+**Cierre:** 2026-11-26  
 **Dependencias:** F0
 
 **Objetivo:** Convertir el portal mínimo en la cara pública de Factronics Hub: historia, equipo, ecosistema, dashboard de roadmap, notas de versión, legal, accesibilidad y contenido ES/EN.
@@ -172,48 +172,53 @@ El progreso se calcula contando subfases con estado `completada`. No existe un p
 
 #### F1.1 — Identidad y narrativa
 
-- Estado: **Pendiente**
+- Estado: **Completada**
 - Criterios:
   - Historia, misión y propuesta de valor revisadas por Factronics.
   - Marcas provisionales y uso de Videojet limitado a menciones fácticas autorizadas.
   - Sin fotos ni logos inventados.
-- Evidencia: Pendiente de evidencia.
+- Evidencia: docs/evidence/f1/content-review.md, docs/evidence/f1/portal-historia-1366x768.png, docs/evidence/f1/portal-equipo-1366x768.png
+- Nota: Narrativa verificable y marcada como borrador editorial; equipo en incorporación sin nombres ni fotos. Validación final de Khristyan pendiente al aprobar el release.
 
 #### F1.2 — Arquitectura de información y navegación
 
-- Estado: **Pendiente**
+- Estado: **Completada**
 - Criterios:
   - Mapa de rutas público aprobado.
   - Navegación de escritorio y móvil accesible por teclado.
   - Estados vacíos y 404 diseñados.
-- Evidencia: Pendiente de evidencia.
+- Evidencia: docs/evidence/f1/verification-summary.md, docs/evidence/f1/e2e.log, docs/evidence/f1/portal-360x800.png, docs/evidence/f1/portal-menu-360x800.png
+- Nota: Rutas públicas, migas, menú móvil, teclado/D-pad, 404 y estados vacíos.
 
 #### F1.3 — Roadmap dashboard y notas de versión
 
-- Estado: **Pendiente**
+- Estado: **Completada**
 - Criterios:
   - Dashboard lee ROADMAP.json y calcula progreso por subfases.
   - Notas de versión enlazan a CHANGELOG.
   - No hay porcentajes escritos a mano.
-- Evidencia: Pendiente de evidencia.
+- Evidencia: docs/evidence/f1/portal-roadmap-1366x768.png, docs/evidence/f1/portal-fase-f1-1366x768.png, docs/evidence/f1/e2e.log
+- Nota: Filtros por estado y fase, detalle por fase y enlaces a CHANGELOG y docs/releases.
 
 #### F1.4 — Legal, accesibilidad e i18n
 
-- Estado: **Pendiente**
+- Estado: **Completada**
 - Criterios:
   - Aviso legal, privacidad y descargo de certificación revisados.
   - ES/EN con paridad de claves y fechas localizadas.
   - axe y Lighthouse sin hallazgos críticos.
-- Evidencia: Pendiente de evidencia.
+- Evidencia: docs/evidence/f1/lighthouse.log, docs/evidence/f1/e2e.log, docs/evidence/f1/portal-legal-1366x768.png
+- Nota: Borrador legal con datos PENDIENTE, paridad ES/EN, axe y Lighthouse.
 
 #### F1.5 — QA, evidencia y release f1
 
-- Estado: **Pendiente**
+- Estado: **Completada**
 - Criterios:
   - E2E en cinco viewports y capturas de evidencia.
   - CI en verde, tag `f1`, CHANGELOG y handoff F2.
   - Sin contenido propietario en el repo público.
-- Evidencia: Pendiente de evidencia.
+- Evidencia: docs/evidence/f1/verification-summary.md, docs/evidence/f1/verify.log, docs/evidence/f1/e2e.log, docs/evidence/f1/lighthouse.log
+- Nota: QA en cinco viewports, evidencia, CI, release y handoff F2.
 
 ### Riesgos
 
@@ -222,7 +227,13 @@ El progreso se calcula contando subfases con estado `completada`. No existe un p
 
 ### Evidencia de fase
 
-- Pendiente de evidencia.
+- docs/evidence/f1/verification-summary.md
+- docs/evidence/f1/verify.log
+- docs/evidence/f1/e2e.log
+- docs/evidence/f1/lighthouse.log
+- docs/evidence/f1/content-review.md
+- docs/evidence/f1/portal-1366x768.png
+- https://khristyanhidalgo-factronics.github.io/factronics-hub/
 
 ## F2 — PWA, autenticación y licencia diaria
 

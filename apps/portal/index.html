@@ -6,19 +6,26 @@
     <title>Factronics Hub — Conocimiento técnico que trabaja contigo</title>
     <meta
       name="description"
-      content="Portal público de Factronics Hub: calculadora, partes, academia, biblioteca técnica y simulación 3D para técnicos de campo. Distribuidor oficial Videojet en Venezuela."
+      content="Portal público de Factronics Hub: historia verificable, ecosistema técnico, roadmap y notas de versión. Distribuidor oficial Videojet en Venezuela."
     />
     <meta name="theme-color" content="#0A1220" />
     <meta property="og:title" content="Factronics Hub" />
     <meta
       property="og:description"
-      content="Conocimiento técnico que trabaja contigo. Portal, PWA offline-first y app Android."
+      content="Conocimiento técnico que trabaja contigo. Historia, ecosistema, roadmap y PWA offline-first."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <script>
       try {
-        var stored = localStorage.getItem('factronics.theme')
+        var raw = localStorage.getItem('factronics.theme')
+        var stored = null
+        if (raw === 'light' || raw === 'dark') {
+          stored = raw
+        } else if (raw) {
+          var parsed = JSON.parse(raw)
+          stored = parsed && parsed.state ? parsed.state.theme : null
+        }
         var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
         var dark = stored ? stored === 'dark' : prefersDark
         if (dark) document.documentElement.classList.add('dark')

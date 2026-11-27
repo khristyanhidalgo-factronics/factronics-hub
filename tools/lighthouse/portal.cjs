@@ -17,7 +17,7 @@ module.exports = {
     },
     upload: {
       target: 'filesystem',
-      outputDir: './docs/evidence/f0/lighthouse/portal',
+      outputDir: './docs/evidence/f1/lighthouse/portal',
     },
   },
 }

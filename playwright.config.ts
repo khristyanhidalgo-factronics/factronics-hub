@@ -20,7 +20,7 @@ export default defineConfig({
   projects: [
     {
       name: 'portal',
-      testMatch: /portal\.spec\.ts|responsive-portal\.spec\.ts/,
+      testMatch: /portal\.spec\.ts|responsive-portal\.spec\.ts|evidence-f1\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], baseURL: `http://127.0.0.1:${PORTAL_PORT}` },
     },
     {

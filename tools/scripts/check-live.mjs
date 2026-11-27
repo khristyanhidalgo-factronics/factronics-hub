@@ -1,17 +1,33 @@
 import { chromium } from '@playwright/test'
+import { mkdirSync } from 'node:fs'
+
+const evidenceDir = 'docs/evidence/f1'
+mkdirSync(evidenceDir, { recursive: true })
 
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1366, height: 768 } })
 const results = []
+let consoleErrors = []
 
-for (const [name, url] of [
-  ['portal', 'https://khristyanhidalgo-factronics.github.io/factronics-hub/'],
-  ['pwa', 'https://khristyanhidalgo-factronics.github.io/factronics-hub/tecnico/'],
-]) {
-  const consoleErrors = []
-  page.on('console', (message) => {
-    if (message.type() === 'error') consoleErrors.push(message.text())
-  })
+page.on('console', (message) => {
+  if (message.type() === 'error') consoleErrors.push(message.text())
+})
+
+const onlineBase = 'https://khristyanhidalgo-factronics.github.io/factronics-hub/'
+const routes = [
+  ['portal-home', onlineBase],
+  ['portal-historia', `${onlineBase}#/historia`],
+  ['portal-ecosistema', `${onlineBase}#/ecosistema`],
+  ['portal-equipo', `${onlineBase}#/equipo`],
+  ['portal-novedades', `${onlineBase}#/novedades`],
+  ['portal-roadmap', `${onlineBase}#/roadmap`],
+  ['portal-fase-f1', `${onlineBase}#/roadmap/F1`],
+  ['portal-legal', `${onlineBase}#/legal`],
+  ['pwa', `${onlineBase}tecnico/`],
+]
+
+for (const [name, url] of routes) {
+  consoleErrors = []
 
   await page.goto(url, { waitUntil: 'networkidle' })
   await page.locator('h1').first().waitFor()
@@ -24,7 +40,13 @@ for (const [name, url] of [
         })
       : null
 
-  await page.screenshot({ path: `docs/evidence/f0/live-${name}.png`, fullPage: false })
+  if (name === 'portal-home' || name === 'pwa') {
+    await page.screenshot({
+      path: `${evidenceDir}/live-${name.replace('portal-', '')}.png`,
+      fullPage: false,
+    })
+  }
+
   results.push({ name, url, heading, serviceWorker, consoleErrors })
 }
 

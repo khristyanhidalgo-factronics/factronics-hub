@@ -1,35 +1,57 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
-import { useI18n, type MessageKey } from '@factronics/i18n'
-import { BrandMark, ExternalLinkIcon, LanguageSwitch, ThemeToggle, cn } from '@factronics/ui'
+import { Suspense, useEffect, useRef, useState, type MouseEvent } from 'react'
+import { Link, Outlet, useLocation } from 'react-router-dom'
+import { useI18n } from '@factronics/i18n'
+import {
+  BrandMark,
+  CloseIcon,
+  ExternalLinkIcon,
+  LanguageSwitch,
+  MenuIcon,
+  ThemeToggle,
+} from '@factronics/ui'
 import { getPlatformUrl } from '../lib/platform-url'
 import { useThemeStore } from '../lib/theme'
 import { useThemeSync } from '../lib/use-theme-sync'
+import { MobileNav } from './MobileNav'
+import { NavLinks } from './NavLinks'
 import { SiteFooter } from './SiteFooter'
-
-const navItems: Array<{ to: string; label: MessageKey }> = [
-  { to: '/', label: 'nav.home' },
-  { to: '/roadmap', label: 'nav.roadmap' },
-  { to: '/legal', label: 'nav.legal' },
-]
-
-function navClass({ isActive }: { isActive: boolean }) {
-  return cn(
-    'inline-flex min-h-11 items-center rounded-md px-2 text-sm font-semibold transition-colors',
-    isActive ? 'text-content' : 'text-muted hover:text-content',
-  )
-}
 
 export function Layout() {
   const { t, lang, setLang } = useI18n()
+  const { pathname } = useLocation()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const firstRender = useRef(true)
   useThemeSync()
   const theme = useThemeStore((state) => state.theme)
   const toggleTheme = useThemeStore((state) => state.toggleTheme)
   const platformUrl = getPlatformUrl()
 
+  useEffect(() => {
+    setMenuOpen(false)
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [pathname])
+
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    document.getElementById('main')?.focus({ preventScroll: true })
+  }, [pathname])
+
+  function skipToMain(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault()
+    const main = document.getElementById('main')
+    main?.focus()
+    main?.scrollIntoView({ block: 'start' })
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-content">
       <a
         href="#main"
+        onClick={skipToMain}
         className="sr-only z-50 rounded-md bg-signal px-4 py-3 font-bold text-ink focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
       >
         {t('common.skipToContent')}
@@ -53,22 +75,7 @@ export function Layout() {
             </span>
           </Link>
 
-          <nav aria-label={t('common.mainNav')} className="hidden items-center gap-1 md:flex">
-            {navItems.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.to === '/'} className={navClass}>
-                {t(item.label)}
-              </NavLink>
-            ))}
-            <a
-              href={platformUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm font-semibold text-muted transition-colors hover:text-content"
-            >
-              {t('nav.platform')}
-              <ExternalLinkIcon size={14} />
-            </a>
-          </nav>
+          <NavLinks layout="desktop" />
 
           <div className="flex items-center gap-2">
             <LanguageSwitch
@@ -88,39 +95,41 @@ export function Layout() {
               href={platformUrl}
               target="_blank"
               rel="noreferrer"
-              className="hidden min-h-11 items-center gap-2 rounded-lg bg-signal px-4 text-sm font-bold text-ink transition-colors hover:bg-[#ffb844] lg:inline-flex"
+              className="hidden min-h-11 items-center gap-2 rounded-lg bg-signal px-4 text-sm font-bold text-ink transition-colors hover:bg-[#ffb844] 2xl:inline-flex"
             >
               {t('portal.ctaPlatform')}
               <ExternalLinkIcon size={15} />
             </a>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              aria-expanded={menuOpen}
+              aria-controls="portal-mobile-menu"
+              aria-label={menuOpen ? t('common.closeMenu') : t('common.openMenu')}
+              onClick={() => setMenuOpen((open) => !open)}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-line bg-panel text-content transition-colors hover:bg-raised xl:hidden"
+            >
+              {menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
+            </button>
           </div>
         </div>
 
-        <div className="border-t border-line md:hidden">
-          <nav
-            aria-label={t('common.mainNav')}
-            className="mx-auto flex max-w-shell items-center gap-1 overflow-x-auto px-4 py-1"
-          >
-            {navItems.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.to === '/'} className={navClass}>
-                {t(item.label)}
-              </NavLink>
-            ))}
-            <a
-              href={platformUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md px-2 text-sm font-semibold text-muted"
-            >
-              {t('nav.platform')}
-              <ExternalLinkIcon size={14} />
-            </a>
-          </nav>
-        </div>
+        <MobileNav open={menuOpen} onClose={() => setMenuOpen(false)} triggerRef={menuButtonRef} />
       </header>
 
-      <main id="main" className="flex-1">
-        <Outlet />
+      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+        <Suspense
+          fallback={
+            <div
+              role="status"
+              className="mx-auto max-w-shell px-4 py-16 text-sm font-semibold text-muted sm:px-6 lg:px-8"
+            >
+              {t('common.loading')}
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
 
       <SiteFooter />

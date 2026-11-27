@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.0.0",
   "project": "Factronics Hub",
-  "updatedAt": "2026-11-26T22:10:00-04:00",
-  "phase": "F0",
+  "updatedAt": "2026-11-26T23:03:21-04:00",
+  "phase": "F1",
   "status": "completada",
   "session": {
-    "objective": "Fundaciones: repos, monorepo, gobierno, portal, PWA, Android, Supabase RLS, CI y release f0.",
+    "objective": "Portal público e identidad: historia, ecosistema, equipo en incorporación, novedades, roadmap con filtros, legal, accesibilidad y release f1.",
     "owner": "Khristyan Hidalgo",
     "agent": "OpenCode / DeepSeek V4.1 Flash",
     "mode": "build"
@@ -40,39 +40,36 @@
     "blender": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe"
   },
   "delivery": {
-    "tag": "f0",
-    "releaseNotes": "docs/releases/f0.md",
+    "tag": "f1",
+    "releaseNotes": "docs/releases/f1.md",
     "ci": {
-      "runId": "45924627937",
-      "url": "https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/runs/45924627937",
-      "status": "success",
-      "jobs": {
-        "quality": "2m12s",
-        "android": "2m54s",
-        "pages": "39s"
-      }
+      "runId": "PENDIENTE_DE_PUSH",
+      "url": "PENDIENTE_DE_PUSH",
+      "status": "pendiente de push",
+      "jobs": {}
     },
     "pages": {
       "portal": "https://khristyanhidalgo-factronics.github.io/factronics-hub/",
       "pwa": "https://khristyanhidalgo-factronics.github.io/factronics-hub/tecnico/",
-      "verified": "portal y PWA HTTP 200, JS ejecutado, SW activo con scope /tecnico/, sin errores de consola"
+      "verified": "PENDIENTE_DE_DESPLIEGUE"
     }
   },
   "completed": [
-    "Preflight de entorno y dispositivo",
-    "Repositorios público y privado creados y publicados",
-    "Monorepo con portal, PWA, Android y cuatro paquetes",
-    "Portal con tema, i18n ES/EN, roadmap y legal",
-    "PWA con manifest, service worker, offline y Dexie",
-    "Android compilado, instalado y probado en teléfono",
-    "Migraciones Supabase con RLS y verificación estática",
-    "CI en verde con calidad, Lighthouse, Android y Pages",
-    "Despliegue público verificado en vivo",
-    "E2E 24/24, axe y cinco viewports",
-    "Lighthouse 99/100/100/100 en portal y PWA",
-    "Documentos de gobierno, ADRs y handoff F1"
+    "Home ampliado con propuesta de valor, misión, ecosistema, hitos, novedades y confianza",
+    "Rutas /historia, /ecosistema, /equipo, /novedades, /roadmap, /roadmap/:phaseId y /legal",
+    "Página de equipo con estado vacío honesto y sin personas ni fotos inventadas",
+    "Roadmap con filtros por estado/fase, progreso calculado y detalle por fase",
+    "Novedades enlazadas con CHANGELOG.md y docs/releases/",
+    "Navegación de escritorio y móvil con teclado, Escape, D-pad y migas de pan",
+    "Tema claro/oscuro persistente y corregido para el formato de Zustand",
+    "ES/EN con 406 claves de i18n y fechas localizadas",
+    "Legal y privacidad ampliados como borrador con datos PENDIENTE",
+    "Pruebas unitarias del portal (18) y E2E (81) con axe en 13 superficies",
+    "Capturas de cinco viewports y capturas por ruta en docs/evidence/f1/",
+    "Lighthouse portal 99/100/100/100 y PWA 98/100/100/100",
+    "Documentación de contenido, fuentes, evidencias y handoff F2"
   ],
-  "pending": ["F1 — Portal público e identidad (siguiente sesión; no iniciar aquí)"],
+  "pending": ["F2 — PWA, autenticación y licencia diaria (siguiente sesión; no iniciar aquí)"],
   "blockers": [
     {
       "id": "B-001",
@@ -80,7 +77,7 @@
       "description": "La publishable key real de Supabase no está disponible en .env.local.",
       "impact": "Portal y PWA funcionan en modo demo; no se conecta Auth ni Storage.",
       "owner": "Khristyan Hidalgo",
-      "nextAction": "Entregar la publishable key (sb_publishable_...) para .env.local. Nunca la secret key."
+      "nextAction": "Entregar la publishable key (sb_publishable_...) para .env.local. Nunca la secret key. Es requisito de F2."
     },
     {
       "id": "B-002",
@@ -88,7 +85,7 @@
       "description": "Supabase CLI no está autenticado; las migraciones no se aplican.",
       "impact": "El esquema y RLS están escritos pero no probados contra la base real.",
       "owner": "Khristyan Hidalgo",
-      "nextAction": "Autorizar `npx supabase login`, `supabase link --project-ref slikbnhbigxogzvzkhpa` y revisar el `db push --dry-run`."
+      "nextAction": "Autorizar `npx supabase login`, `supabase link --project-ref slikbnhbigxogzvzkhpa` y revisar el `db push --dry-run` antes de aplicar."
     },
     {
       "id": "B-003",
@@ -102,50 +99,85 @@
       "id": "B-004",
       "kind": "assets",
       "description": "No hay logos, carta de autorización, fotos del equipo ni fotos reales del 1880C.",
-      "impact": "La marca es tipográfica provisional y el equipo se documenta como estado vacío.",
+      "impact": "La marca es tipográfica provisional, el equipo se documenta como estado vacío y no hay material gráfico de Videojet.",
       "owner": "Khristyan Hidalgo",
       "nextAction": "Entregar activos autorizados cuando existan."
+    },
+    {
+      "id": "B-005",
+      "kind": "legal",
+      "description": "Faltan razón social, RIF, domicilio, registro mercantil y jurisdicción aplicable.",
+      "impact": "El aviso legal es un borrador de F1; todos esos campos están marcados PENDIENTE.",
+      "owner": "Khristyan Hidalgo",
+      "nextAction": "Entregar los datos confirmados y una revisión legal profesional antes del release público amplio."
+    },
+    {
+      "id": "B-006",
+      "kind": "legal",
+      "description": "No hay autorización escrita de uso de marca de Videojet.",
+      "impact": "Solo se usa la mención factual 'Distribuidor oficial Videojet en Venezuela', sin logos ni material gráfico.",
+      "owner": "Khristyan Hidalgo",
+      "nextAction": "Entregar la carta de autorización si existe; mientras tanto, mantener solo la mención factual."
+    },
+    {
+      "id": "B-007",
+      "kind": "content",
+      "description": "La misión y los textos editoriales se publican como borrador; falta la validación formal de Khristyan.",
+      "impact": "El contenido es honesto y está marcado como borrador, pero no tiene aprobación editorial formal.",
+      "owner": "Khristyan Hidalgo",
+      "nextAction": "Revisar la misión del home y /historia; aprobar o pedir ajustes antes del release público amplio."
     }
   ],
   "verification": {
-    "unitTests": "46 pasadas (portal 4, web 6, content 13, domain 14, i18n 6, ui 3)",
-    "e2e": "24/24 Playwright, incluye offline, axe y 5 viewports",
-    "androidUnit": "1/1 JUnit",
-    "androidInstrumentation": "1/1 en Xiaomi 22101316G (Android 14)",
+    "unitTests": "60 pasadas (portal 18, web 6, content 13, domain 14, i18n 6, ui 3)",
+    "e2e": "81/81 Playwright: rutas, filtros, detalle, i18n, tema persistente, teclado, D-pad, 5 viewports, axe y PWA",
+    "axe": "13 superficies sin violaciones serias/críticas (11 portal, 2 PWA)",
+    "i18n": "406 claves con paridad ES/EN",
+    "schemas": "12 fases, 61 subfases, contrato Android",
+    "rls": "8 tablas, 18 políticas, 3 migraciones; verificación estática",
     "lighthouse": {
       "portal": { "performance": 99, "accessibility": 100, "bestPractices": 100, "seo": 100 },
-      "pwa": { "performance": 99, "accessibility": 100, "bestPractices": 100, "seo": 100 }
+      "pwa": { "performance": 98, "accessibility": 100, "bestPractices": 100, "seo": 100 }
     },
-    "rls": "8 tablas, 18 políticas, 3 migraciones; verificación estática",
-    "ci": "success",
-    "live": "portal y PWA 200; JS sin errores; service worker PWA activo"
+    "ci": "PENDIENTE_DE_PUSH",
+    "live": "PENDIENTE_DE_DESPLIEGUE"
   },
   "evidence": [
-    "docs/evidence/f0/verification-summary.md",
-    "docs/evidence/f0/verify.log",
-    "docs/evidence/f0/e2e.log",
-    "docs/evidence/f0/rls-check.txt",
-    "docs/evidence/f0/live-check.log",
-    "docs/evidence/f0/live-portal.png",
-    "docs/evidence/f0/live-pwa.png",
-    "docs/evidence/f0/portal-1366x768.png",
-    "docs/evidence/f0/pwa-1366x768.png",
-    "docs/evidence/f0/android-home.png",
-    "docs/evidence/f0/android-build.log",
-    "docs/evidence/f0/android-connected-tests.log",
-    "docs/evidence/f0/lighthouse.log"
+    "docs/evidence/f1/verification-summary.md",
+    "docs/evidence/f1/verify.log",
+    "docs/evidence/f1/e2e.log",
+    "docs/evidence/f1/lighthouse.log",
+    "docs/evidence/f1/content-review.md",
+    "docs/evidence/f1/portal-360x800.png",
+    "docs/evidence/f1/portal-768x1024.png",
+    "docs/evidence/f1/portal-1366x768.png",
+    "docs/evidence/f1/portal-1920x1080.png",
+    "docs/evidence/f1/portal-3840x2160.png",
+    "docs/evidence/f1/portal-historia-1366x768.png",
+    "docs/evidence/f1/portal-ecosistema-1366x768.png",
+    "docs/evidence/f1/portal-equipo-1366x768.png",
+    "docs/evidence/f1/portal-novedades-1366x768.png",
+    "docs/evidence/f1/portal-roadmap-1366x768.png",
+    "docs/evidence/f1/portal-fase-f1-1366x768.png",
+    "docs/evidence/f1/portal-legal-1366x768.png",
+    "docs/evidence/f1/portal-404-1366x768.png",
+    "docs/evidence/f1/portal-menu-360x800.png",
+    "docs/evidence/f1/portal-home-dark-1366x768.png",
+    "docs/evidence/f1/lighthouse/portal/",
+    "docs/evidence/f1/lighthouse/pwa/"
   ],
   "nextPhase": {
-    "id": "F1",
-    "title": "Portal público e identidad",
-    "promptFile": "docs/handoff/F1.md"
+    "id": "F2",
+    "title": "PWA, autenticación y licencia diaria",
+    "promptFile": "docs/handoff/F2.md"
   },
   "notes": [
     "No se usó la secret key de Supabase ni ningún PAT.",
     "No se ingirió contenido propietario.",
-    "El APK publicado en F0 es debug; no se adjunta al release.",
-    "No se aplicó ninguna migración sin autorización.",
-    "La instalación MIUI se resolvió habilitando Instalar vía USB; no se usó ningún bypass.",
-    "No se inicia F1 en esta sesión."
+    "No se publicaron nombres, roles ni fotos del equipo.",
+    "No se inventaron datos legales, fechas fundacionales ni cifras.",
+    "El contenido del roadmap se mantiene en español como fuente canónica; la UI está en ES/EN.",
+    "No se inició F2 en esta sesión.",
+    "El APK publicado en F0 sigue siendo debug; no se adjunta al release f1."
   ]
 }

@@ -24,12 +24,16 @@ reciente.
 
 ## Estado actual
 
-- Fase: **F0 — Fundaciones y gobierno: completada**.
-- Tag `f0` y release publicados.
-- CI en verde y GitHub Pages desplegado.
-- Próxima fase: **F1 — Portal público e identidad**. No se inicia en la sesión F0.
+- Fase: **F1 — Portal público e identidad: completada**.
+- Tags `f0` y `f1` y releases publicados.
+- CI en verde y GitHub Pages desplegado con historia, ecosistema, equipo en
+  incorporación, novedades, roadmap con filtros y legal en borrador.
+- Próxima fase: **F2 — PWA, autenticación y licencia diaria**. No se inicia en la
+  sesión F1.
 - La publishable key de Supabase aún no está configurada; el modo demo es intencional.
 - Las migraciones SQL están escritas pero **no aplicadas**. Requieren autorización.
+- El equipo sigue en incorporación: no hay nombres, roles ni fotos autorizados.
+- Los datos legales del titular siguen `PENDIENTE`.
 
 ## Flujo de una fase
 

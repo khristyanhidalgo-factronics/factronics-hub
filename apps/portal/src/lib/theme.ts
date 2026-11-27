@@ -12,7 +12,13 @@ function systemTheme(): Theme {
 
 function storedTheme(): Theme | null {
   try {
-    const value = window.localStorage.getItem(STORAGE_KEY)
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    if (raw === 'light' || raw === 'dark') return raw
+    if (!raw) return null
+
+    // zustand/persist guarda { state: { theme }, version }. Se toleran ambos formatos.
+    const parsed = JSON.parse(raw) as { state?: { theme?: unknown } }
+    const value = parsed?.state?.theme
     return value === 'light' || value === 'dark' ? value : null
   } catch {
     return null

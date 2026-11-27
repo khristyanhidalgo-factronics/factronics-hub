@@ -12,12 +12,12 @@ module.exports = {
         'categories:performance': ['warn', { minScore: 0.85 }],
         'categories:accessibility': ['error', { minScore: 0.95 }],
         'categories:best-practices': ['warn', { minScore: 0.9 }],
-        'categories:pwa': ['warn', { minScore: 0.9 }],
+        // Lighthouse 12 ya no emite categoría PWA; la instalabilidad se prueba en E2E.
       },
     },
     upload: {
       target: 'filesystem',
-      outputDir: './docs/evidence/f0/lighthouse/pwa',
+      outputDir: './docs/evidence/f1/lighthouse/pwa',
     },
   },
 }

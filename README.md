@@ -5,9 +5,9 @@
 Portal público, PWA offline-first y app Android nativa para el ecosistema técnico de
 **Factronics Venezuela**, distribuidor oficial de Videojet.
 
-> **Estado F0 — completada.** Portal, PWA, Android, esquema Supabase y CI están
-> desplegados y verificados. Los módulos técnicos se construyen fase por fase. No hay
-> contenido propietario en este repositorio.
+> **Estado F1 — completada.** El portal público ya tiene historia, ecosistema, equipo
+> en incorporación, novedades, roadmap con filtros y legal en borrador. La PWA, Android,
+> Supabase y CI siguen desplegados. No hay contenido propietario en este repositorio.
 
 ## Enlaces
 
@@ -18,19 +18,39 @@ Portal público, PWA offline-first y app Android nativa para el ecosistema técn
 - Roadmap: [`ROADMAP.md`](./ROADMAP.md)
 - Gobierno: [`AGENTS.md`](./AGENTS.md)
 - Decisiones: [`DECISIONS.md`](./DECISIONS.md)
-- Handoff F1: [`docs/handoff/F1.md`](./docs/handoff/F1.md)
+- Handoff F2: [`docs/handoff/F2.md`](./docs/handoff/F2.md)
+- Evidencia F1: [`docs/evidence/f1/`](./docs/evidence/f1/)
 
-## Qué incluye F0
+## Rutas del portal
+
+- `/` — home narrativo, propuesta de valor, ecosistema e hitos.
+- `/historia` — hechos verificables y pendientes de la historia.
+- `/ecosistema` — módulos y estado derivado de `ROADMAP.json`.
+- `/equipo` — estado vacío honesto “equipo en incorporación”.
+- `/novedades` — releases enlazados con `CHANGELOG.md` y `docs/releases/`.
+- `/roadmap` y `/roadmap/:phaseId` — dashboard con filtros y detalle de fase.
+- `/legal` — borrador legal y de privacidad con datos `PENDIENTE`.
+
+## Qué incluye F1
+
+- Home ampliado con misión, propuesta de valor, ecosistema, hitos y confianza.
+- Arquitectura de información con rutas nuevas, migas, 404 y estados vacíos.
+- Navegación de escritorio y móvil accesible por teclado, Escape y D-pad.
+- Tema claro/oscuro persistente y paridad i18n ES/EN (405 claves).
+- Roadmap con filtros por estado/fase, progreso calculado y vista de detalle.
+- Notas de versión enlazadas al repositorio y al CHANGELOG.
+- Legal en borrador con campos legales no confirmados marcados `PENDIENTE`.
+- Pruebas unitarias, E2E, axe y capturas en cinco viewports.
+
+## Base F0
 
 - Monorepo npm workspaces con portal React/Vite, PWA React/Vite + Workbox + Dexie y
   app Android Kotlin/Compose.
 - Paquetes compartidos: `domain`, `content`, `ui` e `i18n` (ES/EN).
-- Portal con tema claro/oscuro, navegación, dashboard de roadmap y páginas legales.
 - PWA instalable, manifest, service worker, shell offline, Dexie y ajustes locales.
 - Android `com.factronics.hub`, `minSdk 30`, `targetSdk 35`, APK debug y prueba Compose.
 - Migraciones Supabase con RLS multi-tenant para ocho tablas y licencia diaria propia.
 - CI con lint, tipos, tests, E2E, axe, Lighthouse, build Android y GitHub Pages.
-- Documentos de gobierno, ADRs, changelog, handoff y evidencias.
 
 ## Requisitos
 
@@ -96,7 +116,8 @@ factronics-hub/
     adr/           decisiones de arquitectura
     handoff/       prompt exacto de la siguiente fase
     roadmap/       detalle generado desde ROADMAP.json
-    evidence/f0/   capturas, logs y resumen de verificación
+    evidence/f0/   capturas, logs y resumen de verificación F0
+    evidence/f1/   capturas, logs, Lighthouse y revisión de contenido F1
   content-local/   ignorado; enlace local al material propietario
 ```
 

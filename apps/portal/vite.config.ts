@@ -29,6 +29,8 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: 'dist',
       sourcemap: false,
+      // Las páginas interiores ya usan lazy loading; el shell compartido ronda 156 kB gzip.
+      chunkSizeWarningLimit: 600,
     },
     root: appDir,
   }
