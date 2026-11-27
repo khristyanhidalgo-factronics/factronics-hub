@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Factronics Academy VJ</string>
+    <string name="academy_kicker">ACADEMIA TÉCNICA · VENEZUELA</string>
+    <string name="academy_title">Factronics Academy VJ</string>
+    <string name="academy_subtitle">Fundación F0 · Shell nativo sin backend</string>
+    <string name="academy_body">La app ya abre en este dispositivo. El contenido técnico, la cuenta y la licencia diaria llegan en las siguientes fases.</string>
+    <string name="card_kicker">APLICACIÓN NATIVA</string>
+    <string name="card_title">Base nativa preparada</string>
+    <string name="card_body">Kotlin + Jetpack Compose, tema industrial y contrato de paquete verificado.</string>
+    <string name="status_phase_label">Fase</string>
+    <string name="status_phase_value">F0 · Fundaciones</string>
+    <string name="status_android_label">Android</string>
+    <string name="status_android_value">minSdk 30 · targetSdk 35</string>
+    <string name="status_package_label">Paquete</string>
+    <string name="status_package_value">com.factronics.hub</string>
+    <string name="status_backend_label">Backend</string>
+    <string name="status_backend_value">Sin conexión en F0</string>
+    <string name="status_license_label">Licencia diaria</string>
+    <string name="status_license_value">Esquema listo · canje en F2</string>
+    <string name="foundation_title">QUÉ INCLUYE ESTA FUNDACIÓN</string>
+    <string name="foundation_1">App nativa instalable</string>
+    <string name="foundation_2">Roadmap y gobierno compartidos</string>
+    <string name="foundation_3">Esquema Supabase con RLS</string>
+    <string name="footer">Factronics Venezuela · Distribuidor oficial Videojet</string>
+    <string name="footer_note">Certificados Factronics Academy, no Videojet.</string>
+    <string name="wordmark">FACTRONICS</string>
+    <string name="wordmark_sub">VJ HUB</string>
+    <string name="version_chip">v0.1.0</string>
+</resources>

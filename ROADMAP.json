@@ -1,0 +1,1217 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Factronics Hub",
+  "version": "0.1.0",
+  "updatedAt": "2026-11-26",
+  "currentPhase": "F0",
+  "statusLegend": {
+    "pendiente": "No iniciada.",
+    "en_curso": "En ejecución y con evidencia parcial.",
+    "completada": "Terminada, probada y con evidencia.",
+    "bloqueada": "Detenida por una dependencia externa documentada."
+  },
+  "phases": [
+    {
+      "id": "F0",
+      "title": "Fundaciones y gobierno",
+      "status": "en_curso",
+      "objective": "Crear la base técnica, documental y de seguridad del proyecto: repositorios, monorepo, roadmap, esquema multi-tenant, apps mínimas, CI y release F0.",
+      "dependencies": [],
+      "risks": [
+        {
+          "id": "R-F0-01",
+          "description": "La publishable key de Supabase no está disponible en el entorno local.",
+          "mitigation": "El portal y la PWA funcionan en modo demo. La clave se solicita al usuario y nunca se escribe en Git. El backend no se conecta en F0.",
+          "status": "open"
+        },
+        {
+          "id": "R-F0-02",
+          "description": "Las migraciones no se pueden aplicar sin autenticación de Supabase CLI.",
+          "mitigation": "El SQL queda versionado y revisado de forma estática. La aplicación real se pospone hasta que el usuario autorice `npx supabase login`.",
+          "status": "open"
+        },
+        {
+          "id": "R-F0-03",
+          "description": "El entorno Android depende de descargas de Google Maven y de un teléfono físico.",
+          "mitigation": "Se compila el APK debug y se instala en el dispositivo conectado; si falla, el APK queda como artefacto de CI.",
+          "status": "open"
+        },
+        {
+          "id": "R-F0-04",
+          "description": "El contenido real es propietario y no debe entrar al repositorio público.",
+          "mitigation": "Separación estricta entre repo público y repo privado; `content-local/` está ignorado y no se ingiere contenido en F0.",
+          "status": "open"
+        }
+      ],
+      "deliverables": [
+        "Repositorios públicos y privados creados en GitHub.",
+        "Monorepo npm workspaces con portal, PWA, Android y cuatro paquetes compartidos.",
+        "Documentos de gobierno: ROADMAP, AGENTS, CHANGELOG, DECISIONS, SESSION_HANDOFF y ADRs.",
+        "Portal y PWA compilables con tema claro/oscuro, i18n ES/EN y dashboard de roadmap.",
+        "App Android Compose `com.factronics.hub` con build debug.",
+        "Migraciones Supabase con RLS multi-tenant, sin secretos.",
+        "CI con calidad, build Android y despliegue a GitHub Pages.",
+        "Tag y release `f0`."
+      ],
+      "acceptanceCriteria": [
+        "Los dos repositorios existen y el público tiene GitHub Pages configurado.",
+        "`npm install` y `npm run build` terminan sin errores.",
+        "Portal y PWA abren; la PWA expone manifest y service worker.",
+        "`assembleDebug` genera el APK y, si hay teléfono, se instala y abre.",
+        "Las ocho tablas tienen RLS habilitado y políticas revisadas.",
+        "No hay secretos, keystores ni documentos propietarios en el repo público.",
+        "CI en verde y tag `f0` publicado.",
+        "SESSION_HANDOFF y docs/handoff/F1.md actualizados."
+      ],
+      "evidence": [
+        "docs/evidence/f0/verification-summary.md",
+        "docs/evidence/f0/portal-home.png",
+        "docs/evidence/f0/pwa-home.png",
+        "docs/evidence/f0/android-home.png"
+      ],
+      "startedAt": "2026-11-26",
+      "completedAt": null,
+      "subphases": [
+        {
+          "id": "F0.1",
+          "title": "Repositorios y gobierno documental",
+          "status": "en_curso",
+          "acceptanceCriteria": [
+            "Repo público `factronics-hub` y privado `factronics-vj-content` creados.",
+            "ROADMAP.json, ROADMAP.md, AGENTS.md, CHANGELOG.md, DECISIONS.md y SESSION_HANDOFF.json presentes.",
+            "ADRs iniciales y reglas de contenido propietario documentadas."
+          ],
+          "evidence": [],
+          "notes": "La creación de repositorios y el primer push se ejecutan al final de la sesión F0."
+        },
+        {
+          "id": "F0.2",
+          "title": "Monorepo y paquetes compartidos",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "npm workspaces con apps/portal, apps/web, apps/android, packages/domain, content, ui e i18n.",
+            "Cada paquete TypeScript compila con `tsc --noEmit`.",
+            "Pruebas unitarias mínimas en domain, content, ui e i18n."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F0.3",
+          "title": "Portal y PWA mínimos",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Portal con identidad Factronics Hub, navegación, tema claro/oscuro y ES/EN.",
+            "Botón `Ejecutar plataforma web` y botón APK deshabilitado con `Próximamente`.",
+            "PWA con manifest, service worker, shell offline, Dexie e i18n.",
+            "Dashboard de progreso alimentado por ROADMAP.json."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F0.4",
+          "title": "Android mínimo",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Package `com.factronics.hub`, minSdk 30 y targetSdk 35.",
+            "App Compose abre y muestra `Factronics Academy VJ`.",
+            "Build `assembleDebug`, instalación por ADB si hay dispositivo y captura de evidencia.",
+            "Prueba JUnit y prueba Compose de UI ejecutadas."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F0.5",
+          "title": "Esquema Supabase y RLS",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Migraciones para organizations, profiles, memberships, devices, daily_licenses, license_events, audit_log y content_entitlements.",
+            "RLS activo, políticas por org_id/rol y funciones auxiliares seguras.",
+            "Código de licencia almacenado solo como hash y límite de intentos definido.",
+            "Verificación estática de RLS y revisión documentada; sin aplicar sin acceso."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F0.6",
+          "title": "CI, QA y release f0",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "CI ejecuta formato, lint, typecheck, pruebas, build web y build Android.",
+            "Deploy de portal/PWA a GitHub Pages.",
+            "E2E smoke, revisión de accesibilidad y capturas en cinco viewports.",
+            "Commit, push, tag `f0`, release y handoff F1."
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "title": "Portal público e identidad",
+      "status": "pendiente",
+      "objective": "Convertir el portal mínimo en la cara pública de Factronics Hub: historia, equipo, ecosistema, dashboard de roadmap, notas de versión, legal, accesibilidad y contenido ES/EN.",
+      "dependencies": ["F0"],
+      "risks": [
+        {
+          "id": "R-F1-01",
+          "description": "No hay logos, fotos del equipo ni fotos reales del 1880C.",
+          "mitigation": "Usar marca tipográfica provisional y bloques visuales neutros; no inventar personas ni equipos.",
+          "status": "open"
+        },
+        {
+          "id": "R-F1-02",
+          "description": "Afirmaciones institucionales o comerciales sin fuente pueden generar riesgo legal.",
+          "mitigation": "Toda afirmación pasa por revisión de Khristyan y se documenta en el contenido del portal.",
+          "status": "open"
+        }
+      ],
+      "deliverables": [
+        "Home público con narrativa Factronics Hub.",
+        "Páginas de historia, equipo, ecosistema y roadmap.",
+        "Notas de versión enlazadas al CHANGELOG.",
+        "Diseño industrial original, responsive y accesible.",
+        "Contenido ES/EN completo.",
+        "Release y tag `f1`."
+      ],
+      "acceptanceCriteria": [
+        "El portal no publica contenido propietario ni datos técnicos sin source_ref.",
+        "Todas las rutas funcionan en GitHub Pages.",
+        "Lighthouse y axe sin hallazgos críticos.",
+        "ES/EN sin claves faltantes.",
+        "El dashboard refleja el estado real del roadmap.",
+        "Tag `f1` y handoff F2 publicados."
+      ],
+      "evidence": [],
+      "startedAt": null,
+      "completedAt": null,
+      "subphases": [
+        {
+          "id": "F1.1",
+          "title": "Identidad y narrativa",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Historia, misión y propuesta de valor revisadas por Factronics.",
+            "Marcas provisionales y uso de Videojet limitado a menciones fácticas autorizadas.",
+            "Sin fotos ni logos inventados."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F1.2",
+          "title": "Arquitectura de información y navegación",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Mapa de rutas público aprobado.",
+            "Navegación de escritorio y móvil accesible por teclado.",
+            "Estados vacíos y 404 diseñados."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F1.3",
+          "title": "Roadmap dashboard y notas de versión",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Dashboard lee ROADMAP.json y calcula progreso por subfases.",
+            "Notas de versión enlazan a CHANGELOG.",
+            "No hay porcentajes escritos a mano."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F1.4",
+          "title": "Legal, accesibilidad e i18n",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Aviso legal, privacidad y descargo de certificación revisados.",
+            "ES/EN con paridad de claves y fechas localizadas.",
+            "axe y Lighthouse sin hallazgos críticos."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F1.5",
+          "title": "QA, evidencia y release f1",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "E2E en cinco viewports y capturas de evidencia.",
+            "CI en verde, tag `f1`, CHANGELOG y handoff F2.",
+            "Sin contenido propietario en el repo público."
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "title": "PWA, autenticación y licencia diaria",
+      "status": "pendiente",
+      "objective": "Habilitar acceso real con Supabase Auth, organizaciones, roles, dispositivos, licencia diaria Factronics de seis dígitos y operación offline con gracia.",
+      "dependencies": ["F0", "F1"],
+      "risks": [
+        {
+          "id": "R-F2-01",
+          "description": "Manejo incorrecto de claves o del algoritmo de licencia en el cliente.",
+          "mitigation": "Algoritmo solo en Edge Functions; cliente canjea token; revisión de seguridad antes de release.",
+          "status": "open"
+        },
+        {
+          "id": "R-F2-02",
+          "description": "Zona horaria y expiración a medianoche mal definidas.",
+          "mitigation": "Usar zona horaria de la organización y pruebas de borde; expiración firmada por servidor.",
+          "status": "open"
+        },
+        {
+          "id": "R-F2-03",
+          "description": "Bloqueo de usuarios legítimos por límite de dos dispositivos.",
+          "mitigation": "Flujo de revocación y soporte auditado por administradores.",
+          "status": "open"
+        }
+      ],
+      "deliverables": [
+        "Login con correo corporativo y sesión Supabase.",
+        "Organizaciones, memberships, roles y RLS aplicadas.",
+        "Registro de dispositivos con límite de dos.",
+        "Emisión y canje de licencia diaria de seis dígitos.",
+        "Token firmado de 24 horas y gracia offline de 24 a 48 horas.",
+        "Panel admin mínimo, auditoría y pruebas de seguridad."
+      ],
+      "acceptanceCriteria": [
+        "Un usuario sin organización no accede a datos.",
+        "El código de seis dígitos no se guarda en claro.",
+        "Máximo cinco intentos por código/dispositivo con rate limit.",
+        "La revocación corta el acceso en la siguiente validación.",
+        "Offline funciona dentro de la ventana de gracia.",
+        "Todas las acciones quedan auditadas.",
+        "Pruebas de integración y seguridad aprobadas."
+      ],
+      "evidence": [],
+      "startedAt": null,
+      "completedAt": null,
+      "subphases": [
+        {
+          "id": "F2.1",
+          "title": "Auth Supabase y modelo organizacional",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Correo corporativo verificado y perfiles creados por trigger.",
+            "Organizaciones, memberships y roles con RLS probada.",
+            "Invitaciones y recuperación de acceso documentadas."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F2.2",
+          "title": "Registro y control de dispositivos",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Huella de dispositivo hasheada, nunca en claro.",
+            "Límite de dos dispositivos activos por usuario.",
+            "Administradores pueden revocar con auditoría."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F2.3",
+          "title": "Licencia diaria Factronics",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Código de seis dígitos emitido por backend con hash y expiración.",
+            "Canje con máximo cinco intentos y token firmado de 24 horas.",
+            "Pruebas de borde de medianoche y reintentos."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F2.4",
+          "title": "Gracia offline y revocación",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Token válido sin red durante 24 a 48 horas.",
+            "Revocación y expiración evaluadas al reconectar.",
+            "Mensajes claros para el técnico en campo."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F2.5",
+          "title": "Panel admin, auditoría y seguridad",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Panel mínimo de usuarios, dispositivos y licencias.",
+            "Eventos de emisión, canje, fallo y revocación consultables.",
+            "Revisión de RLS, rate limits y logs sin secretos."
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "title": "Calculadora 1880C",
+      "status": "pendiente",
+      "objective": "Construir Factronics VJ Consumo para el 1880C: consumo de tinta y solvente, TCO y velocidad, con datos trazables, pruebas doradas y PDF/QR.",
+      "dependencies": ["F0", "F2", "F7"],
+      "risks": [
+        {
+          "id": "R-F3-01",
+          "description": "Fórmulas o fichas mal interpretadas producen resultados incorrectos.",
+          "mitigation": "Cada fórmula y dato lleva source_ref; revisión técnica obligatoria; pruebas doradas con casos conocidos.",
+          "status": "open"
+        },
+        {
+          "id": "R-F3-02",
+          "description": "El archivo TCO existente puede contener lógica no autorizada o desactualizada.",
+          "mitigation": "No se reutiliza a ciegas; se documenta cada supuesto y se valida con Factronics.",
+          "status": "open"
+        }
+      ],
+      "deliverables": [
+        "Motor de dominio tipado y probado.",
+        "Calculadoras de consumo, TCO y velocidad para 1880C.",
+        "Interfaz guiada con validación y unidades.",
+        "Resultados exportables a PDF y QR.",
+        "Calibración, pruebas doradas y disclaimers."
+      ],
+      "acceptanceCriteria": [
+        "Todo dato técnico tiene source_ref aprobado.",
+        "Los cálculos coinciden con los casos dorados revisados.",
+        "Los resultados muestran supuestos y fecha de vigencia.",
+        "La interfaz funciona offline en la PWA.",
+        "PDF y QR se generan sin exponer datos sensibles."
+      ],
+      "evidence": [],
+      "startedAt": null,
+      "completedAt": null,
+      "subphases": [
+        {
+          "id": "F3.1",
+          "title": "Fuentes, fórmulas y modelo de dominio",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Inventario de fichas y PDFs relevantes con checksum.",
+            "Fórmulas documentadas con unidades y source_ref.",
+            "Esquemas Zod y pruebas unitarias del motor."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F3.2",
+          "title": "Consumo, TCO y velocidad",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Cálculo de consumo por trabajo y por período.",
+            "TCO con supuestos editables y trazables.",
+            "Estimación de velocidad con límites del fabricante."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F3.3",
+          "title": "Experiencia de cálculo",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Formulario accesible, claro y usable en móvil.",
+            "Validación de unidades y rangos sin valores inventados.",
+            "Resultados explicados y guardables localmente."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F3.4",
+          "title": "PDF, QR y calibración",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "PDF con marca Factronics, fecha, supuestos y hash.",
+            "QR de verificación sin datos personales.",
+            "Pruebas doradas y calibración contra casos reales."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F3.5",
+          "title": "Revisión técnica y disclaimers",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Revisión firmada por responsable técnico.",
+            "Disclaimer de estimación y no sustitución del manual.",
+            "CHANGELOG, evidencia y handoff."
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "title": "Partes y fallas 1880C",
+      "status": "pendiente",
+      "objective": "Publicar el catálogo IPB y la base de fallas del 1880C con búsqueda multilingüe, fichas trazables, aportes moderados y códigos de error.",
+      "dependencies": ["F0", "F2", "F3"],
+      "risks": [
+        {
+          "id": "R-F4-01",
+          "description": "Números de parte o compatibilidades incorrectas.",
+          "mitigation": "Solo datos con source_ref y revisión; estado PENDIENTE cuando falte evidencia.",
+          "status": "open"
+        },
+        {
+          "id": "R-F4-02",
+          "description": "Diagramas IPB con derechos de autor.",
+          "mitigation": "Imágenes solo en repo privado y servidas con entitlement; repo público sin escaneos.",
+          "status": "open"
+        }
+      ],
+      "deliverables": [
+        "Ingesta IPB 1880C con source_ref.",
+        "Buscador y filtros por número, descripción y sistema.",
+        "Fichas de partes y fallas con causas y soluciones.",
+        "Flujo de aportes y moderación.",
+        "Códigos de error documentados y bilingües."
+      ],
+      "acceptanceCriteria": [
+        "Toda ficha enlaza una fuente revisada.",
+        "La búsqueda tolera acentos, mayúsculas y errores leves.",
+        "Los aportes no se publican sin moderación.",
+        "Los escaneos no están en el repo público.",
+        "La interfaz funciona en móvil y offline para contenido autorizado."
+      ],
+      "evidence": [],
+      "startedAt": null,
+      "completedAt": null,
+      "subphases": [
+        {
+          "id": "F4.1",
+          "title": "Ingesta IPB y normalización",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Extracción de 58 páginas IPB con OCR revisado.",
+            "Normalización de nombres y codificación rota.",
+            "Duplicados detectados y resueltos."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F4.2",
+          "title": "Buscador y filtros",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Búsqueda por número, nombre, sistema y modelo.",
+            "Filtros combinables y resultados vacíos claros.",
+            "Índice probado con casos reales."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F4.3",
+          "title": "Fichas de partes y fallas",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Ficha con fuente, compatibilidad y notas de revisión.",
+            "Códigos de error con causas y soluciones.",
+            "Estados PENDIENTE visibles y no ambiguos."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F4.4",
+          "title": "Aportes y moderación",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Usuarios autorizados proponen correcciones.",
+            "Moderador aprueba o rechaza con motivo.",
+            "Toda decisión queda auditada."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F4.5",
+          "title": "QA bilingüe y evidencia",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "ES/EN con paridad y términos técnicos revisados.",
+            "Pruebas de búsqueda y accesibilidad.",
+            "Handoff y release de fase."
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "title": "Factronics 3D Labs",
+      "status": "pendiente",
+      "objective": "Construir el simulador 3D del 1880C: pipeline STEP a GLB, visor, despiece, resaltado de piezas y simulaciones de tinta, electricidad, señales, pantalla y línea de producción.",
+      "dependencies": ["F0", "F4"],
+      "risks": [
+        {
+          "id": "R-F5-01",
+          "description": "El STEP de 658 MB y sus 1.373 MB asociados exceden el flujo normal de assets.",
+          "mitigation": "Procesamiento local, simplificación en Blender, GLB con Draco y carga por piezas.",
+          "status": "open"
+        },
+        {
+          "id": "R-F5-02",
+          "description": "Una simulación visual no debe confundirse con el comportamiento real del equipo.",
+          "mitigation": "Etiquetas de simulación educativa y disclaimers visibles.",
+          "status": "open"
+        }
+      ],
+      "deliverables": [
+        "Modelo 1880C optimizado en GLB.",
+        "Visor 3D con despiece y armado.",
+        "Resaltado de piezas y enlaces a fichas.",
+        "Simulaciones de tinta, electricidad, señales y pantalla.",
+        "Línea de producción con sensores y encoder."
+      ],
+      "acceptanceCriteria": [
+        "GLB carga en menos de cinco segundos en hardware objetivo.",
+        "Piezas enlazan a fichas verificadas.",
+        "Las simulaciones muestran límites y supuestos.",
+        "Funciona en tablet y TV; degradación clara en móvil.",
+        "Assets pesados fuera del repo público."
+      ],
+      "evidence": [],
+      "startedAt": null,
+      "completedAt": null,
+      "subphases": [
+        {
+          "id": "F5.1",
+          "title": "Preparación CAD y pipeline Blender",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "STEP convertido con nombres y jerarquía estables.",
+            "Script reproducible de exportación GLB/Draco.",
+            "Validación de escala, materiales y piezas."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F5.2",
+          "title": "Visor 3D y despiece",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Visor R3F con cámara, luces y rendimiento medido.",
+            "Despiece/armado con animación y control.",
+            "Resaltado y enlace a ficha."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F5.3",
+          "title": "Simulaciones técnicas",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Flujo de tinta y solvente representado con supuestos.",
+            "Electricidad, señales y pantalla explicadas.",
+            "Modo educativo y disclaimers."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F5.4",
+          "title": "Línea de producción",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Sensores y encoder simulados con parámetros.",
+            "Escenarios de falla y ajuste.",
+            "Rendimiento estable en tablet/TV."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F5.5",
+          "title": "QA visual, accesibilidad y release",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Pruebas en GPU integrada y dispositivos objetivo.",
+            "Controles por teclado/D-pad en visor.",
+            "Evidencia, CHANGELOG y handoff."
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "title": "Academia, exámenes y certificados",
+      "status": "pendiente",
+      "objective": "Implementar Factronics Academy: planes de estudio, banco de preguntas, generador de exámenes, corrección flexible y certificados Factronics verificables.",
+      "dependencies": ["F0", "F2", "F7"],
+      "risks": [
+        {
+          "id": "R-F6-01",
+          "description": "confundir el certificado Factronics con una certificación oficial de Videojet.",
+          "mitigation": "Texto, diseño y verificación dejan claro que es Factronics Academy; revisión legal.",
+          "status": "open"
+        },
+        {
+          "id": "R-F6-02",
+          "description": "Preguntas o respuestas incorrectas dañan la credibilidad.",
+          "mitigation": "Banco con source_ref, revisión por instructor y versionado.",
+          "status": "open"
+        },
+        {
+          "id": "R-F6-03",
+          "description": "Firma Ed25519 mal gestionada.",
+          "mitigation": "Clave privada solo en servidor, rotación y verificación pública por QR.",
+          "status": "open"
+        }
+      ],
+      "deliverables": [
+        "Planes de estudio por rol y equipo.",
+        "Banco de preguntas revisado.",
+        "Generador de exámenes de 5 a 100 preguntas y siete tipos.",
+        "Corrección flexible y retroalimentación.",
+        "Certificado Factronics con QR y verificación pública."
+      ],
+      "acceptanceCriteria": [
+        "Cada pregunta tiene source_ref y revisión.",
+        "El examen se genera sin repetir preguntas en una sesión.",
+        "La corrección respeta reglas configuradas.",
+        "El certificado verifica firma y estado de revocación.",
+        "No se afirma certificación oficial de Videojet."
+      ],
+      "evidence": [],
+      "startedAt": null,
+      "completedAt": null,
+      "subphases": [
+        {
+          "id": "F6.1",
+          "title": "Planes de estudio y banco de preguntas",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Rutas por nivel y equipo.",
+            "Preguntas con fuente, dificultad y revisión.",
+            "Versionado y retiro de preguntas obsoletas."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F6.2",
+          "title": "Generador de exámenes",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Selección de 5 a 100 preguntas y siete tipos.",
+            "Aleatorización reproducible y sin repetición.",
+            "Configuración de tiempo y puntaje."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F6.3",
+          "title": "Corrección y retroalimentación",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Reglas flexibles por tipo de pregunta.",
+            "Explicación de la respuesta correcta.",
+            "Intentos, tiempo y resultado auditados."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F6.4",
+          "title": "Certificados y verificación",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Certificado con firma Ed25519 y QR.",
+            "Página pública de verificación sin datos sensibles.",
+            "Revocación y expiración comprobables."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F6.5",
+          "title": "QA, legal y release",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Revisión legal del texto de certificación.",
+            "Pruebas de examen, firma y verificación.",
+            "Evidencia y handoff."
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "title": "Biblioteca técnica",
+      "status": "pendiente",
+      "objective": "Organizar manuales, boletines y documentos por tecnología, familia y modelo; visor PDF, paquetes offline cifrados y entitlements por organización.",
+      "dependencies": ["F0", "F2"],
+      "risks": [
+        {
+          "id": "R-F7-01",
+          "description": "Distribución de manuales con derechos de autor fuera de las organizaciones autorizadas.",
+          "mitigation": "Contenido en repo privado/almacenamiento protegido, URLs firmadas, entitlements y auditoría.",
+          "status": "open"
+        },
+        {
+          "id": "R-F7-02",
+          "description": "Paquetes offline demasiado grandes para el teléfono.",
+          "mitigation": "Paquetes por modelo, compresión y descarga selectiva.",
+          "status": "open"
+        }
+      ],
+      "deliverables": [
+        "Taxonomía técnica por tecnología, familia y modelo.",
+        "Visor PDF con búsqueda y marcadores.",
+        "Paquetes offline cifrados por entitlement.",
+        "Descargas con URLs firmadas y cuotas.",
+        "Búsqueda de documentos y auditoría."
+      ],
+      "acceptanceCriteria": [
+        "Un usuario sin entitlement no puede descargar el paquete.",
+        "Las URLs firmadas expiran.",
+        "El visor funciona en móvil y tablet.",
+        "Los paquetes offline se verifican por hash.",
+        "No hay PDFs propietarios en el repo público."
+      ],
+      "evidence": [],
+      "startedAt": null,
+      "completedAt": null,
+      "subphases": [
+        {
+          "id": "F7.1",
+          "title": "Taxonomía y catálogo",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Esquema de tecnología, familia, modelo y documento.",
+            "Metadatos con source_ref y checksum.",
+            "Normalización de nombres y duplicados."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F7.2",
+          "title": "Visor PDF",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Visor con zoom, búsqueda y navegación.",
+            "Carga diferida y manejo de documentos grandes.",
+            "Accesibilidad y controles táctiles."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F7.3",
+          "title": "Paquetes offline y cifrado",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Empaquetado por modelo con hash y versión.",
+            "Cifrado en reposo y clave ligada al entitlement.",
+            "Verificación de integridad al abrir."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F7.4",
+          "title": "Entitlements y almacenamiento",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "content_entitlements aplicado por organización.",
+            "URLs firmadas con expiración y cuotas.",
+            "Auditoría de descargas y revocaciones."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F7.5",
+          "title": "Búsqueda, QA y release",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Búsqueda por documento y modelo.",
+            "Pruebas de permisos, expiración y offline.",
+            "Evidencia y handoff."
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "title": "Perfiles y gamificación",
+      "status": "pendiente",
+      "objective": "Añadir perfiles, avatar, medallas, rachas, metas, historial, QR de perfil y controles de privacidad con sincronización.",
+      "dependencies": ["F2", "F6"],
+      "risks": [
+        {
+          "id": "R-F8-01",
+          "description": "Exposición de datos personales en perfiles o QR.",
+          "mitigation": "Campos públicos mínimos, consentimiento y exportación/borrado.",
+          "status": "open"
+        },
+        {
+          "id": "R-F8-02",
+          "description": "Gamificación que presione a los técnicos a prácticas inseguras.",
+          "mitigation": "Métricas de aprendizaje y seguridad, no solo velocidad.",
+          "status": "open"
+        }
+      ],
+      "deliverables": [
+        "Perfil con avatar y portada.",
+        "Medallas, rachas y metas.",
+        "Historial de aprendizaje y actividad.",
+        "QR de perfil con privacidad configurable.",
+        "Exportar y borrar datos; sync multi-dispositivo."
+      ],
+      "acceptanceCriteria": [
+        "El usuario controla qué se muestra en su QR.",
+        "Exportar y borrar datos funcionan y quedan auditados.",
+        "La gamificación no incentiva atajos peligrosos.",
+        "Sync resuelve conflictos de forma comprensible.",
+        "Cumple la política de privacidad revisada."
+      ],
+      "evidence": [],
+      "startedAt": null,
+      "completedAt": null,
+      "subphases": [
+        {
+          "id": "F8.1",
+          "title": "Perfil, avatar y portada",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Edición de perfil con validación.",
+            "Imágenes optimizadas y almacenamiento seguro.",
+            "Vista pública configurable."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F8.2",
+          "title": "Medallas, rachas y metas",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Reglas de logro documentadas.",
+            "Rachas con zona horaria correcta.",
+            "Metas sin métricas engañosas."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F8.3",
+          "title": "Historial y QR de perfil",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Historial de cursos, exámenes y licencias.",
+            "QR con campos seleccionables.",
+            "Verificación sin exponer datos privados."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F8.4",
+          "title": "Privacidad y derechos del usuario",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Exportación completa en formato legible.",
+            "Borrado con confirmación y auditoría.",
+            "Política de retención documentada."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F8.5",
+          "title": "Sync y QA",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Sincronización entre PWA y Android.",
+            "Resolución de conflictos probada.",
+            "Evidencia y handoff."
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "title": "Android avanzado y TV",
+      "status": "pendiente",
+      "objective": "Llevar la app Android a producción: shell nativo completo, QR, notificaciones, biometría, plegables, TV/D-pad y APK firmado.",
+      "dependencies": ["F2", "F3", "F6", "F7"],
+      "risks": [
+        {
+          "id": "R-F9-01",
+          "description": "Pérdida de la keystore de firma.",
+          "mitigation": "Backup offline doble, nunca en Git; documentar custodia.",
+          "status": "open"
+        },
+        {
+          "id": "R-F9-02",
+          "description": "Fragmentación de dispositivos y TV.",
+          "mitigation": "Matriz de pruebas, minSdk 30 y controles D-pad.",
+          "status": "open"
+        }
+      ],
+      "deliverables": [
+        "Shell nativo con navegación completa.",
+        "Lector de QR y notificaciones.",
+        "Biometría para acceso local.",
+        "Soporte de plegables y TV/D-pad.",
+        "APK/AAB firmado y reproducibilidad documentada."
+      ],
+      "acceptanceCriteria": [
+        "La app funciona en teléfono, tablet y TV.",
+        "Biometría es opcional y no bloquea la licencia.",
+        "Notificaciones respetan privacidad.",
+        "El APK firmado instala sobre la versión anterior.",
+        "La keystore no está en el repo y tiene backup verificado."
+      ],
+      "evidence": [],
+      "startedAt": null,
+      "completedAt": null,
+      "subphases": [
+        {
+          "id": "F9.1",
+          "title": "Shell nativo y navegación",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Navegación Compose completa y profunda.",
+            "Estados offline y errores.",
+            "Diseño consistente con PWA."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F9.2",
+          "title": "QR, notificaciones y biometría",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Escaneo QR de licencia/certificado.",
+            "Notificaciones configurables.",
+            "Biometría opcional con fallback."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F9.3",
+          "title": "Plegables y TV/D-pad",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Layouts adaptativos probados.",
+            "Foco y navegación D-pad completos.",
+            "Modo TV legible a distancia."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F9.4",
+          "title": "Firma y distribución",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Keystore con backup offline.",
+            "APK/AAB firmado y versionado.",
+            "Actualizaciones y compatibilidad probadas."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F9.5",
+          "title": "QA de dispositivos y release",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Matriz de dispositivos ejecutada.",
+            "Pruebas de instrumentación y capturas.",
+            "Release y handoff."
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "title": "Hardening, beta y release",
+      "status": "pendiente",
+      "objective": "Endurecer seguridad, rendimiento, accesibilidad y legal; operar beta cerrada, monitoreo y backups; publicar el release público con APK firmado.",
+      "dependencies": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9"],
+      "risks": [
+        {
+          "id": "R-F10-01",
+          "description": "Incidente de seguridad o privacidad en producción.",
+          "mitigation": "Revisión externa, pruebas de penetración, monitoreo y plan de respuesta.",
+          "status": "open"
+        },
+        {
+          "id": "R-F10-02",
+          "description": "Pérdida de datos por backup no probado.",
+          "mitigation": "Restauración ensayada y documentada.",
+          "status": "open"
+        },
+        {
+          "id": "R-F10-03",
+          "description": "Publicación con afirmaciones legales incompletas.",
+          "mitigation": "Revisión legal de términos, privacidad y certificados antes del release.",
+          "status": "open"
+        }
+      ],
+      "deliverables": [
+        "Auditoría de seguridad y privacidad.",
+        "Rendimiento y accesibilidad dentro de objetivos.",
+        "Monitoreo, alertas y backups probados.",
+        "Beta cerrada con feedback.",
+        "Release público, notas y APK firmado."
+      ],
+      "acceptanceCriteria": [
+        "No hay hallazgos críticos abiertos.",
+        "Backup y restauración probados.",
+        "Lighthouse y axe dentro de objetivos.",
+        "Legal aprueba textos y certificados.",
+        "Release público con APK firmado y verificado."
+      ],
+      "evidence": [],
+      "startedAt": null,
+      "completedAt": null,
+      "subphases": [
+        {
+          "id": "F10.1",
+          "title": "Seguridad y privacidad",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Revisión de RLS, secretos, dependencias y superficies.",
+            "Pruebas de abuso y rate limits.",
+            "Plan de respuesta a incidentes."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F10.2",
+          "title": "Rendimiento y accesibilidad",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Presupuestos de rendimiento medidos.",
+            "WCAG 2.2 AA en flujos principales.",
+            "Pruebas en hardware modesto."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F10.3",
+          "title": "Legal y confianza",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Términos, privacidad y cookies revisados.",
+            "Certificados Factronics con texto aprobado.",
+            "Contacto y soporte publicados."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F10.4",
+          "title": "Monitoreo, backups y operación",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Alertas de errores y disponibilidad.",
+            "Backups automáticos y restauración probada.",
+            "Runbook operativo."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F10.5",
+          "title": "Beta cerrada",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Grupo piloto con organizaciones reales.",
+            "Feedback clasificado y corregido.",
+            "Métricas de uso sin telemetría invasiva."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F10.6",
+          "title": "Release público",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "APK firmado en GitHub Releases.",
+            "Notas de versión y guía de instalación.",
+            "Rollback documentado."
+          ],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "title": "Mantenimiento e ingesta",
+      "status": "pendiente",
+      "objective": "Operar la plataforma: pipeline de contenido, nuevos modelos, actualizaciones mensuales, métricas, deprecaciones y rotación de claves.",
+      "dependencies": ["F10"],
+      "risks": [
+        {
+          "id": "R-F11-01",
+          "description": "Deriva entre contenido publicado y manuales vigentes.",
+          "mitigation": "Versionado, source_ref, revisión programada y retiro explícito.",
+          "status": "open"
+        },
+        {
+          "id": "R-F11-02",
+          "description": "Actualizaciones que rompen clientes antiguos.",
+          "mitigation": "Versionado de API, compatibilidad y ventanas de transición.",
+          "status": "open"
+        }
+      ],
+      "deliverables": [
+        "Pipeline de ingesta repetible.",
+        "Soporte para 1240/1280, 1580/1580PLUS y 1580C.",
+        "Calendario de releases mensuales.",
+        "Métricas de calidad de contenido.",
+        "Rotación de claves y deprecaciones."
+      ],
+      "acceptanceCriteria": [
+        "Cada nuevo modelo tiene inventario, source_ref y revisión.",
+        "Cada release tiene notas y rollback.",
+        "Las claves rotan sin downtime.",
+        "Los datos obsoletos se retiran con aviso.",
+        "El contenido público sigue sin material propietario."
+      ],
+      "evidence": [],
+      "startedAt": null,
+      "completedAt": null,
+      "subphases": [
+        {
+          "id": "F11.1",
+          "title": "Pipeline de ingesta",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Inventario, checksum, OCR y revisión automatizados.",
+            "Detección de duplicados y codificación rota.",
+            "Trazabilidad por source_ref."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F11.2",
+          "title": "Nuevos modelos",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "1240/1280, 1580/1580PLUS y 1580C priorizados.",
+            "Contenido validado antes de publicar.",
+            "Calculadoras y fichas por modelo."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F11.3",
+          "title": "Actualizaciones de plataforma",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Releases mensuales de PWA y Android.",
+            "Compatibilidad de API y migraciones.",
+            "Ventanas de mantenimiento."
+          ],
+          "evidence": []
+        },
+        {
+          "id": "F11.4",
+          "title": "Calidad, métricas y deprecaciones",
+          "status": "pendiente",
+          "acceptanceCriteria": [
+            "Métricas de contenido y uso.",
+            "Avisos de retiro y reemplazo.",
+            "Rotación de claves y secretos."
+          ],
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Factronics Hub Técnico</title>
+    <meta
+      name="description"
+      content="Herramientas de campo Factronics: consumo, partes, academia y biblioteca técnica, con operación offline."
+    />
+    <meta name="theme-color" content="#0A1220" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Hub Técnico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <script>
+      try {
+        var stored = localStorage.getItem('factronics.theme')
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        var dark = stored ? stored === 'dark' : prefersDark
+        if (dark) document.documentElement.classList.add('dark')
+      } catch (error) {
+        /* El tema claro sigue siendo legible sin JavaScript. */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Factronics Hub — Conocimiento técnico que trabaja contigo</title>
+    <meta
+      name="description"
+      content="Portal público de Factronics Hub: calculadora, partes, academia, biblioteca técnica y simulación 3D para técnicos de campo. Distribuidor oficial Videojet en Venezuela."
+    />
+    <meta name="theme-color" content="#0A1220" />
+    <meta property="og:title" content="Factronics Hub" />
+    <meta
+      property="og:description"
+      content="Conocimiento técnico que trabaja contigo. Portal, PWA offline-first y app Android."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      try {
+        var stored = localStorage.getItem('factronics.theme')
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        var dark = stored ? stored === 'dark' : prefersDark
+        if (dark) document.documentElement.classList.add('dark')
+      } catch (error) {
+        /* Sin JavaScript, el tema claro sigue siendo legible. */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

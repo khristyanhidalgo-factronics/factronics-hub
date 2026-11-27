@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Factronics Hub",
+  "updatedAt": "2026-11-26T21:40:00-04:00",
+  "phase": "F0",
+  "status": "en_curso",
+  "session": {
+    "objective": "Fundaciones: repos, monorepo, gobierno, portal, PWA, Android, Supabase RLS, CI y release f0.",
+    "owner": "Khristyan Hidalgo",
+    "agent": "OpenCode / DeepSeek V4.1 Flash",
+    "mode": "build"
+  },
+  "repos": {
+    "public": {
+      "name": "khristyanhidalgo-factronics/factronics-hub",
+      "url": "https://github.com/khristyanhidalgo-factronics/factronics-hub",
+      "status": "local listo; creación y push pendientes"
+    },
+    "private": {
+      "name": "khristyanhidalgo-factronics/factronics-vj-content",
+      "url": "https://github.com/khristyanhidalgo-factronics/factronics-vj-content",
+      "status": "pendiente de crear; sin contenido real"
+    }
+  },
+  "environment": {
+    "workspace": "C:\\Users\\Sr_Hidalgo\\Documents\\Proyecti factronics\\factronics-hub",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "jdk": "Temurin 17.0.21.1",
+    "androidSdk": "C:\\Android",
+    "androidPlatform": "android-35",
+    "device": {
+      "model": "22101316G",
+      "manufacturer": "Xiaomi",
+      "android": "14 / SDK 34"
+    },
+    "freecad": "C:\\Program Files\\FreeCAD 1.1\\bin\\freecadcmd.exe",
+    "blender": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe"
+  },
+  "completed": [
+    "Preflight de entorno y dispositivo",
+    "Monorepo con portal, PWA, Android y cuatro paquetes",
+    "Portal con tema, i18n ES/EN, roadmap y legal",
+    "PWA con manifest, service worker, offline y Dexie",
+    "Android compilado, instalado y probado en teléfono",
+    "Migraciones Supabase con RLS y verificación estática",
+    "E2E 24/24, axe y cinco viewports",
+    "Lighthouse 99/100/100/100 en portal y PWA",
+    "Documentos de gobierno, ADRs y handoff F1"
+  ],
+  "pending": [
+    "Crear los dos repositorios en GitHub",
+    "Habilitar GitHub Pages",
+    "Push y CI en verde",
+    "Tag y release f0",
+    "Actualizar ROADMAP.json a F0 completada",
+    "Completar docs/evidence/f0/verification-summary.md con el commit final"
+  ],
+  "blockers": [
+    {
+      "id": "B-001",
+      "kind": "credential",
+      "description": "La publishable key real de Supabase no está disponible en .env.local.",
+      "impact": "Portal y PWA funcionan en modo demo; no se conecta Auth ni Storage.",
+      "owner": "Khristyan Hidalgo",
+      "nextAction": "Entregar la publishable key (sb_publishable_...) para .env.local. Nunca la secret key."
+    },
+    {
+      "id": "B-002",
+      "kind": "access",
+      "description": "Supabase CLI no está autenticado; las migraciones no se aplican.",
+      "impact": "El esquema y RLS están escritos pero no probados contra la base real.",
+      "owner": "Khristyan Hidalgo",
+      "nextAction": "Autorizar `npx supabase login`, `supabase link --project-ref slikbnhbigxogzvzkhpa` y revisar el `db push --dry-run`."
+    },
+    {
+      "id": "B-003",
+      "kind": "legal",
+      "description": "La licencia legal del código está pendiente.",
+      "impact": "El repo público queda sin permiso explícito de reutilización.",
+      "owner": "Khristyan Hidalgo",
+      "nextAction": "Elegir licencia antes del release público amplio (F10)."
+    },
+    {
+      "id": "B-004",
+      "kind": "assets",
+      "description": "No hay logos, carta de autorización, fotos del equipo ni fotos reales del 1880C.",
+      "impact": "La marca es tipográfica provisional y el equipo se documenta como estado vacío.",
+      "owner": "Khristyan Hidalgo",
+      "nextAction": "Entregar activos autorizados cuando existan."
+    },
+    {
+      "id": "B-005",
+      "kind": "device",
+      "description": "MIUI bloqueó la instalación hasta habilitar la instalación por USB.",
+      "impact": "Resuelto en esta sesión; la app quedó instalada y probada.",
+      "owner": "Khristyan Hidalgo",
+      "nextAction": "Mantener habilitada la instalación por USB para futuras pruebas."
+    }
+  ],
+  "verification": {
+    "unitTests": "46 pasadas (portal 4, web 6, content 13, domain 14, i18n 6, ui 3)",
+    "e2e": "24/24 Playwright, incluye offline, axe y 5 viewports",
+    "androidUnit": "1/1 JUnit",
+    "androidInstrumentation": "1/1 en Xiaomi 22101316G (Android 14)",
+    "lighthouse": {
+      "portal": { "performance": 99, "accessibility": 100, "bestPractices": 100, "seo": 100 },
+      "pwa": { "performance": 99, "accessibility": 100, "bestPractices": 100, "seo": 100 }
+    },
+    "rls": "8 tablas, 18 políticas, 3 migraciones; verificación estática"
+  },
+  "evidence": [
+    "docs/evidence/f0/verification-summary.md",
+    "docs/evidence/f0/verify.log",
+    "docs/evidence/f0/e2e.log",
+    "docs/evidence/f0/rls-check.txt",
+    "docs/evidence/f0/portal-1366x768.png",
+    "docs/evidence/f0/pwa-1366x768.png",
+    "docs/evidence/f0/android-home.png",
+    "docs/evidence/f0/android-build.log",
+    "docs/evidence/f0/android-connected-tests.log",
+    "docs/evidence/f0/lighthouse.log"
+  ],
+  "nextPhase": {
+    "id": "F1",
+    "title": "Portal público e identidad",
+    "promptFile": "docs/handoff/F1.md"
+  },
+  "notes": [
+    "No se usó la secret key de Supabase ni ningún PAT.",
+    "No se ingirió contenido propietario.",
+    "El APK publicado en F0 es debug; no se adjunta al release.",
+    "No se aplicó ninguna migración sin autorización."
+  ]
+}

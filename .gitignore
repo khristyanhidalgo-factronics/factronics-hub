@@ -1,0 +1,68 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+dev-dist/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Environment and local configuration — never commit secrets
+.env
+.env.*
+!.env.example
+*.local
+.env.local
+apps/*/.env
+apps/*/.env.*
+!.env.example
+
+# Generated runtime data (single source: /ROADMAP.json)
+apps/portal/public/roadmap.json
+
+# Local proprietary content (junction/symlink to local documents)
+content-local/*
+!content-local/README.md
+
+# Supabase local state
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+
+# Android
+apps/android/local.properties
+apps/android/.gradle/
+apps/android/.idea/
+apps/android/**/build/
+apps/android/captures/
+apps/android/.externalNativeBuild/
+apps/android/.cxx/
+apps/android/*.iml
+apps/android/.kotlin/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+keystore.properties
+
+# Tests and reports
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+apps/*/playwright-report/
+apps/*/test-results/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+
+# Noise
+*.tmp
+*.bak

@@ -1,0 +1,14 @@
+node_modules
+dist
+build
+coverage
+playwright-report
+test-results
+blob-report
+.lighthouseci
+apps/android
+apps/portal/public/roadmap.json
+ROADMAP.md
+docs/roadmap
+docs/evidence
+package-lock.json
