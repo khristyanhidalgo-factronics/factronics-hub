@@ -42,7 +42,7 @@ for (const [name, url] of routes) {
 
   if (name === 'portal-home' || name === 'pwa') {
     await page.screenshot({
-      path: `${evidenceDir}/live-${name.replace('portal-', '')}.png`,
+      path: `${evidenceDir}/live-${name === 'portal-home' ? 'portal' : 'pwa'}.png`,
       fullPage: false,
     })
   }

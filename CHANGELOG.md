@@ -29,6 +29,8 @@ Todos los cambios relevantes se documentan aquí. Formato basado en
   móvil, D-pad, tema persistente, skip link y axe en nueve superficies.
 - Capturas de evidencia de F1 en cinco viewports y capturas por ruta.
 - Documento `docs/evidence/f1/content-review.md` con fuentes y pendientes.
+- CI en verde (run 45932677450), GitHub Pages desplegado y nueve rutas verificadas en vivo
+  sin errores de consola.
 
 ### Cambiado
 

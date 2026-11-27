@@ -43,15 +43,19 @@
     "tag": "f1",
     "releaseNotes": "docs/releases/f1.md",
     "ci": {
-      "runId": "PENDIENTE_DE_PUSH",
-      "url": "PENDIENTE_DE_PUSH",
-      "status": "pendiente de push",
-      "jobs": {}
+      "runId": "45932677450",
+      "url": "https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/runs/45932677450",
+      "status": "success",
+      "jobs": {
+        "quality": "2m31s",
+        "android": "50s",
+        "pages": "40s"
+      }
     },
     "pages": {
       "portal": "https://khristyanhidalgo-factronics.github.io/factronics-hub/",
       "pwa": "https://khristyanhidalgo-factronics.github.io/factronics-hub/tecnico/",
-      "verified": "PENDIENTE_DE_DESPLIEGUE"
+      "verified": "9 rutas del portal y PWA HTTP correctos, encabezados presentes, sin errores de consola; service worker PWA activo con scope /tecnico/"
     }
   },
   "completed": [
@@ -139,8 +143,8 @@
       "portal": { "performance": 99, "accessibility": 100, "bestPractices": 100, "seo": 100 },
       "pwa": { "performance": 98, "accessibility": 100, "bestPractices": 100, "seo": 100 }
     },
-    "ci": "PENDIENTE_DE_PUSH",
-    "live": "PENDIENTE_DE_DESPLIEGUE"
+    "ci": "success (run 45932677450)",
+    "live": "9 rutas del portal y PWA verificadas en vivo; sin errores de consola; service worker PWA activo"
   },
   "evidence": [
     "docs/evidence/f1/verification-summary.md",
@@ -163,8 +167,12 @@
     "docs/evidence/f1/portal-404-1366x768.png",
     "docs/evidence/f1/portal-menu-360x800.png",
     "docs/evidence/f1/portal-home-dark-1366x768.png",
+    "docs/evidence/f1/live-check.log",
+    "docs/evidence/f1/live-portal.png",
+    "docs/evidence/f1/live-pwa.png",
     "docs/evidence/f1/lighthouse/portal/",
-    "docs/evidence/f1/lighthouse/pwa/"
+    "docs/evidence/f1/lighthouse/pwa/",
+    "https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/runs/45932677450"
   ],
   "nextPhase": {
     "id": "F2",

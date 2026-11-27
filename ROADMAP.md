@@ -217,8 +217,8 @@ El progreso se calcula contando subfases con estado `completada`. No existe un p
   - E2E en cinco viewports y capturas de evidencia.
   - CI en verde, tag `f1`, CHANGELOG y handoff F2.
   - Sin contenido propietario en el repo público.
-- Evidencia: docs/evidence/f1/verification-summary.md, docs/evidence/f1/verify.log, docs/evidence/f1/e2e.log, docs/evidence/f1/lighthouse.log
-- Nota: QA en cinco viewports, evidencia, CI, release y handoff F2.
+- Evidencia: docs/evidence/f1/verification-summary.md, docs/evidence/f1/verify.log, docs/evidence/f1/e2e.log, docs/evidence/f1/lighthouse.log, docs/evidence/f1/live-check.log, docs/evidence/f1/live-portal.png, docs/evidence/f1/live-pwa.png, https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/runs/45932677450
+- Nota: QA en cinco viewports, evidencia, CI en verde (run 45932677450), verificación en vivo y handoff F2.
 
 ### Riesgos
 
@@ -234,6 +234,10 @@ El progreso se calcula contando subfases con estado `completada`. No existe un p
 - docs/evidence/f1/content-review.md
 - docs/evidence/f1/portal-1366x768.png
 - https://khristyanhidalgo-factronics.github.io/factronics-hub/
+- docs/evidence/f1/live-check.log
+- docs/evidence/f1/live-portal.png
+- docs/evidence/f1/live-pwa.png
+- https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/runs/45932677450
 
 ## F2 — PWA, autenticación y licencia diaria
 

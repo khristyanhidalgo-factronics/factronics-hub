@@ -136,8 +136,16 @@ Reportes en `docs/evidence/f1/lighthouse/portal/` y
 
 ## CI y despliegue
 
-- CI y verificación en vivo se registran al cierre del release. Ver
-  `SESSION_HANDOFF.json` y `docs/releases/f1.md`.
+- Run: https://github.com/khristyanhidalgo-factronics/factronics-hub/actions/runs/45932677450
+- Calidad web, schemas y E2E: 2m31s, en verde; E2E 81/81 y Lighthouse.
+- Android debug y JUnit: 50s, en verde; APK como artefacto.
+- GitHub Pages: 40s, desplegado.
+- Portal en vivo: HTTP correcto, JS ejecutado, sin errores de consola.
+- PWA en vivo: HTTP correcto, service worker activo con scope
+  `/factronics-hub/tecnico/`, sin errores de consola.
+- Nueve rutas del portal verificadas en vivo con encabezado presente:
+  home, historia, ecosistema, equipo, novedades, roadmap, detalle F1, legal y PWA.
+- Capturas en vivo: `live-portal.png`, `live-pwa.png`; log: `live-check.log`.
 - El tag `f1` se crea solo después de CI en verde.
 
 ## Bloqueos y pendientes
